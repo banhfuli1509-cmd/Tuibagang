@@ -5,6 +5,7 @@ import { hotel } from "@/lib/hotel";
 export const metadata: Metadata = {
   title: "Giới thiệu",
   description: "Tìm hiểu vị trí Túi Ba Gang Central Hotel, gần chợ Đà Lạt và Hồ Xuân Hương.",
+  alternates: { canonical: `${hotel.url}gioi-thieu/` },
 };
 
 export default function AboutPage() {
@@ -12,7 +13,7 @@ export default function AboutPage() {
     <section className="site-width inner-page">
       <p className="eyebrow">Giới thiệu khách sạn</p>
       <h1>Ở giữa phố, gần những nơi bạn muốn đến</h1>
-      <p className="lede">Túi Ba Gang Central Hotel nằm trên đường Ba Tháng Hai, cách chợ Đà Lạt khoảng 200 m. Từ khách sạn, bạn có thể đi bộ đến khu Hòa Bình và Hồ Xuân Hương.</p>
+      <p className="lede">Túi Ba Gang Central Hotel nằm trên đường Ba Tháng Hai, cách chợ Đà Lạt khoảng 200–300 m. Từ khách sạn, bạn có thể đi bộ đến khu Hòa Bình và Hồ Xuân Hương.</p>
       <div className="detail-panel">
         <h2>Địa chỉ khách sạn</h2>
         <p>{hotel.address}</p>

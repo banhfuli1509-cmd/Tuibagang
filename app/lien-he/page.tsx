@@ -4,6 +4,7 @@ import { hotel } from "@/lib/hotel";
 export const metadata: Metadata = {
   title: "Liên hệ và đặt phòng",
   description: "Địa chỉ và hotline đặt phòng trực tiếp của Túi Ba Gang Central Hotel tại trung tâm Đà Lạt.",
+  alternates: { canonical: `${hotel.url}lien-he/` },
 };
 
 export default function ContactPage() {

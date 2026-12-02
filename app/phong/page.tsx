@@ -1,28 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { formatRoomRate, sampleRooms } from "@/lib/rooms";
+import { RoomCards } from "@/app/room-cards";
+import { hotel } from "@/lib/hotel";
 
 export const metadata: Metadata = {
   title: "Hạng phòng",
-  description: "Khám phá bố cục danh sách phòng của Túi Ba Gang Central Hotel tại Đà Lạt.",
+  description: "Tìm lựa chọn phòng tại Túi Ba Gang Central Hotel gần chợ Đà Lạt. Gọi 02633 837 837 để hỏi phòng trống và giá.",
+  alternates: { canonical: `${hotel.url}phong/` },
 };
 
 export default function RoomsPage() {
   return (
     <section className="site-width inner-page">
-      <p className="eyebrow">Túi Ba Gang Central Hotel</p>
       <h1>Hạng phòng</h1>
-      <p className="notice">Dữ liệu mẫu. Tên phòng, tiện nghi và giá dưới đây dùng để xem thử giao diện.</p>
-      <ul className="room-grid">
-        {sampleRooms.map((room) => (
-          <li className="room-card" key={room.slug}>
-            <h2>{room.name}</h2>
-            <p>{room.summary}</p>
-            <p className="room-meta">{room.maxGuests} khách • Giá mẫu {formatRoomRate(room.rateVnd)} / đêm</p>
-            <Link className="text-link" href={`/phong/${room.slug}`}>Xem {room.name.toLowerCase()} <span aria-hidden="true">↗</span></Link>
-          </li>
-        ))}
-      </ul>
+      <p className="lede">Lễ tân sẽ xác nhận sức chứa, giá và phòng trống theo ngày lưu trú.</p>
+      <RoomCards heading="h2" />
     </section>
   );
 }

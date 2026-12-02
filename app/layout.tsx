@@ -6,12 +6,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Túi Ba Gang Central Hotel | Đà Lạt",
+    default: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     template: "%s | Túi Ba Gang",
   },
   description:
-    "Tìm hiểu Túi Ba Gang Central Hotel, địa chỉ lưu trú gần chợ Đà Lạt, xem hạng phòng và liên hệ đặt phòng trực tiếp qua hotline của khách sạn.",
-  robots: { index: false, follow: false },
+    "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ khoảng 200–300 m (3–5 phút đi bộ). Gọi 02633 837 837 để hỏi phòng trống và đặt trực tiếp.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -28,6 +27,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <nav className="site-nav" aria-label="Điều hướng chính">
               <Link href="/phong">Phòng</Link>
               <Link href="/gioi-thieu">Giới thiệu</Link>
+              <Link href="/vi-tri">Vị trí</Link>
+              <Link href="/tien-nghi">Tiện nghi</Link>
               <Link href="/lien-he">Liên hệ</Link>
             </nav>
             <a className="button button-header" href={hotel.phoneHref}>Đặt phòng</a>
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <div className="footer-links">
               <a href={hotel.phoneHref}>{hotel.phone}</a>
               <a href={hotel.facebook}>Facebook chính thức</a>
+              <a href={hotel.maps}>Google Maps</a>
             </div>
           </div>
         </footer>
