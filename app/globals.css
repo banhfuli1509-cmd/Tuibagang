@@ -394,6 +394,36 @@ h2 {
   font-size: 1.65rem;
 }
 
+.home-rooms .room-card:focus-within,
+.home-rooms .room-card:hover {
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: background-color 160ms ease-out, border-color 160ms ease-out;
+    transition-property: background-color, border-color, translate;
+  }
+
+  .button:active {
+    translate: 0 1px;
+  }
+
+  .home-rooms .room-card {
+    transition: border-color 160ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .home-rooms .text-link {
+    transition: text-underline-offset 160ms ease-out;
+  }
+
+  .home-rooms .text-link:hover {
+    text-underline-offset: 0.38em;
+  }
+}
+
 .home-location,
 .home-booking > div {
   display: flex;
