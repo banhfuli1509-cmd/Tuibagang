@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { hotel } from "@/lib/hotel";
+import { HeroSlider } from "./hero-slider";
 import { JsonLd } from "./json-ld";
 import { RoomCards } from "./room-cards";
 
@@ -29,17 +29,11 @@ export default function HomePage() {
             <a className="text-link" href="#hang-phong">Xem hạng phòng</a>
           </div>
         </div>
-        <figure className="hero-art">
-          <picture>
-            <source media="(max-width: 52rem)" srcSet={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/ho-xuan-huong-768.webp`} />
-            <Image src={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/ho-xuan-huong.webp`} alt="Cảnh Hồ Xuân Hương ở trung tâm Đà Lạt" width={1440} height={1080} loading="eager" fetchPriority="high" unoptimized />
-          </picture>
-          <figcaption>Hồ Xuân Hương, Đà Lạt · <a href="https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_05.jpg">Ảnh Diane Selwyn</a></figcaption>
-        </figure>
+        <HeroSlider />
       </section>
       <section className="home-facts" aria-label="Thông tin lưu trú">
         <ul className="site-width">
-          <li><strong>3–5 phút đi bộ</strong><span>Đến chợ Đà Lạt, khoảng 200–300 m</span></li>
+          <li><strong>Khoảng 6 phút đi bộ</strong><span>Đến chợ Đà Lạt (400 m theo Google Maps)</span></li>
           <li><strong>Trung tâm Đà Lạt</strong><span>Gần khu Hòa Bình và Hồ Xuân Hương</span></li>
           <li><strong>Đặt trực tiếp với lễ tân</strong><a href={hotel.phoneHref}>{hotel.phone}</a></li>
         </ul>

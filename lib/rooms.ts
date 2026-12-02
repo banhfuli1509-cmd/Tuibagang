@@ -1,6 +1,14 @@
 export const rooms = [
-  { slug: "phong-doi", name: "Phòng đôi", summary: "Liên hệ để hỏi lựa chọn phòng cho hai khách." },
-  { slug: "phong-gia-dinh", name: "Phòng gia đình", summary: "Liên hệ để hỏi lựa chọn phòng cho gia đình hoặc nhóm nhỏ." },
+  {
+    slug: "phong-doi",
+    name: "Phòng đôi",
+    summary: "Liên hệ để hỏi lựa chọn phòng cho hai khách.",
+  },
+  {
+    slug: "phong-gia-dinh",
+    name: "Deluxe Family Room",
+    summary: "Liên hệ để hỏi lựa chọn phòng cho gia đình hoặc nhóm nhỏ.",
+  },
 ] as const;
 
 export function findRoom(slug: string) {

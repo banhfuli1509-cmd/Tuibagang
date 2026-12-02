@@ -3,7 +3,7 @@ import { hotel } from "@/lib/hotel";
 
 export const metadata: Metadata = {
   title: "Vị trí & Đà Lạt",
-  description: "Khách sạn trung tâm Đà Lạt trên đường 3 Tháng 2, cách chợ Đà Lạt khoảng 200–300 m.",
+  description: "Khách sạn trung tâm Đà Lạt trên đường 3 Tháng 2, cách chợ Đà Lạt 400 m, khoảng 6 phút đi bộ theo Google Maps.",
   alternates: { canonical: `${hotel.url}vi-tri/` },
 };
 
@@ -11,10 +11,14 @@ export default function LocationPage() {
   return (
     <section className="site-width inner-page">
       <h1>Vị trí &amp; Đà Lạt</h1>
-      <p className="lede">Từ khách sạn trên đường 3 Tháng 2, bạn chỉ cần đi bộ khoảng 200–300 m (3–5 phút) đến chợ Đà Lạt.</p>
+      <p className="lede">Từ khách sạn trên đường 3 Tháng 2, bạn chỉ cần đi bộ 400 m, khoảng 6 phút đi bộ theo Google Maps đến chợ Đà Lạt.</p>
       <p>{hotel.address}</p>
       <ul className="amenity-list">
-        <li>Chợ Đà Lạt và chợ đêm Đà Lạt: khoảng 200–300 m.</li>
+        <li>
+          Chợ Đà Lạt: 400 m, khoảng 6 phút đi bộ theo Google Maps ({" "}
+          <a className="text-link" href={hotel.walkingRouteMarket}>Xem tuyến đi bộ đến ghim Chợ Đà Lạt</a>).
+        </li>
+        <li>Chợ đêm Đà Lạt: nằm liền kề khu vực Chợ Đà Lạt, thuận tiện đi bộ từ đường Ba Tháng Hai.</li>
         <li>Khu Hòa Bình và Hồ Xuân Hương: gần khách sạn, thuận tiện đi bộ.</li>
         <li>Quảng trường Lâm Viên: xem lộ trình và khoảng cách theo tuyến trên bản đồ.</li>
       </ul>

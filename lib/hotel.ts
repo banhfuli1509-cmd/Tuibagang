@@ -1,4 +1,5 @@
 const mapQuery = encodeURIComponent("Túi Ba Gang Central Hotel, 63A Ba Tháng Hai, Đà Lạt");
+const marketQuery = encodeURIComponent("Chợ Đà Lạt, Đà Lạt");
 
 export const hotel = {
   name: "Túi Ba Gang Central Hotel",
@@ -8,6 +9,7 @@ export const hotel = {
   facebook: "https://www.facebook.com/tuibagang.central/",
   url: "https://banhfuli1509-cmd.github.io/Tuibagang/",
   maps: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+  walkingRouteMarket: `https://www.google.com/maps/dir/?api=1&origin=${mapQuery}&destination=${marketQuery}&travelmode=walking`,
   mapEmbed: `https://maps.google.com/maps?q=${mapQuery}&output=embed`,
   reviews: "https://www.google.com.vn/travel/hotels/entity/CgoIkPz18MC3zMxgEAE",
 };

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Túi Ba Gang",
   },
   description:
-    "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ khoảng 200–300 m (3–5 phút đi bộ). Gọi 02633 837 837 để hỏi phòng trống và đặt trực tiếp.",
+    "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi 02633 837 837 để hỏi phòng trống và đặt trực tiếp.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
