@@ -17,7 +17,7 @@ export default function HomePage() {
         </div>
         <div className="hero-art">
           <div className="hero-logo">
-            <Image src="/tui-ba-gang-logo.png" alt={hotel.name} width={960} height={960} sizes="(max-width: 52rem) 80vw, 430px" preload />
+            <Image src={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/tui-ba-gang-logo.png`} alt={hotel.name} width={960} height={960} sizes="(max-width: 52rem) 80vw, 430px" preload />
           </div>
         </div>
       </section>
