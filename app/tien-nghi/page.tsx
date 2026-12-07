@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { hotel } from "@/lib/hotel";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default function AmenitiesPage() {
         <li className="room-card"><h2>Trong phòng</h2><p>Hỏi về Wi-Fi, loại giường và trang thiết bị theo hạng phòng.</p></li>
         <li className="room-card"><h2>Trong thời gian lưu trú</h2><p>Xác nhận giờ lễ tân, bữa sáng và chỗ đỗ xe trước ngày đến.</p></li>
       </ul>
-      <div className="actions"><a className="button" href={hotel.phoneHref}>Gọi lễ tân</a></div>
+      <div className="actions">
+        <a className="button" href={hotel.phoneHref}>Gọi lễ tân</a>
+        <Link className="text-link" href="/lien-he#yeu-cau-dat-phong">Gửi yêu cầu đặt phòng</Link>
+      </div>
     </section>
   );
 }

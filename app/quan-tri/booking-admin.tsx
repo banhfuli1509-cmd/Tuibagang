@@ -2,17 +2,31 @@
 
 import { useState, type FormEvent } from "react";
 import { bookingApi, bookingAvailable } from "@/lib/booking-api";
-import { bookingStatuses, bookingTransitions, displayBookingDate, type AdminBooking, type BookingStatus } from "@/lib/booking";
+import {
+  bookingStatuses,
+  bookingTransitions,
+  displayBookingDate,
+  isAdminBooking,
+  type AdminBooking,
+  type BookingStatus,
+} from "@/lib/booking";
 import { findRoom } from "@/lib/rooms";
 
 const pageSize = 20;
 const bookingsPath = "/rest/v1/tbgang_bookings";
 const columns = "id,booking_code,room_slug,check_in,check_out,guests,status,full_name,contact,note";
 
-function fetchBookings(token: string, page: number) {
+type StatusFilter = "all" | BookingStatus;
+
+function fetchBookings(token: string, page: number, filter: StatusFilter) {
+  const statusQuery = filter === "all" ? "" : `&status=eq.${filter}`;
   return bookingApi<AdminBooking[]>(
-    `${bookingsPath}?select=${columns}&order=created_at.desc,id.desc&limit=${pageSize + 1}&offset=${page * pageSize}`,
-    { token },
+    `${bookingsPath}?select=${columns}${statusQuery}&order=created_at.desc,id.desc&limit=${pageSize + 1}&offset=${page * pageSize}`,
+    {
+      token,
+      validate: (data): data is AdminBooking[] =>
+        Array.isArray(data) && data.every(isAdminBooking),
+    },
   );
 }
 
@@ -20,6 +34,7 @@ export function BookingAdmin() {
   const [token, setToken] = useState("");
   const [bookings, setBookings] = useState<AdminBooking[]>([]);
   const [page, setPage] = useState(0);
+  const [filter, setFilter] = useState<StatusFilter>("all");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -43,7 +58,7 @@ export function BookingAdmin() {
         setMessage("Tài khoản chưa được cấp quyền quản trị đặt phòng.");
         return;
       }
-      setBookings(await fetchBookings(session.access_token, 0));
+      setBookings(await fetchBookings(session.access_token, 0, filter));
       setPage(0);
       setToken(session.access_token);
     } catch {
@@ -54,12 +69,13 @@ export function BookingAdmin() {
     }
   }
 
-  async function loadPage(nextPage: number) {
+  async function loadPage(nextPage: number, nextFilter: StatusFilter = filter) {
     setBusy(true);
     setMessage("");
     try {
-      setBookings(await fetchBookings(token, nextPage));
+      setBookings(await fetchBookings(token, nextPage, nextFilter));
       setPage(nextPage);
+      setFilter(nextFilter);
     } catch {
       setMessage("Chưa tải được danh sách. Hãy làm mới hoặc đăng nhập lại nếu phiên đã hết hạn.");
     } finally {
@@ -73,7 +89,13 @@ export function BookingAdmin() {
     try {
       const [updated] = await bookingApi<AdminBooking[]>(
         `${bookingsPath}?id=eq.${booking.id}&status=eq.${booking.status}&select=${columns}`,
-        { method: "PATCH", body: { status }, token },
+        {
+          method: "PATCH",
+          body: { status },
+          token,
+          validate: (data): data is AdminBooking[] =>
+            Array.isArray(data) && data.every(isAdminBooking),
+        },
       );
       if (!updated) {
         setMessage("Yêu cầu đã thay đổi hoặc phiên đã hết hạn. Hãy làm mới danh sách.");
@@ -121,6 +143,20 @@ export function BookingAdmin() {
       <div className="actions">
         <button type="button" className="hero-slider-btn" disabled={busy} onClick={() => loadPage(page)}>Làm mới</button>
         <button type="button" className="hero-slider-btn" disabled={busy} onClick={signOut}>Đăng xuất</button>
+      </div>
+      <div className="actions" role="group" aria-label="Lọc theo trạng thái">
+        {(["all", "pending", "confirmed", "completed", "cancelled"] as const).map((item) => (
+          <button
+            key={item}
+            type="button"
+            className="hero-slider-btn"
+            aria-pressed={filter === item}
+            disabled={busy}
+            onClick={() => loadPage(0, item)}
+          >
+            {item === "all" ? "Tất cả" : bookingStatuses[item]}
+          </button>
+        ))}
       </div>
       {message && <p className="notice" role="alert">{message}</p>}
       <section aria-busy={busy} aria-label="Danh sách yêu cầu đặt phòng">

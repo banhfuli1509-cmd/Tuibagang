@@ -6,6 +6,7 @@ import { LookupForm } from "./lookup-form";
 export const metadata: Metadata = {
   title: "Tra cứu đặt phòng",
   description: "Tra cứu tình trạng yêu cầu đặt phòng tại Túi Ba Gang Central Hotel.",
+  robots: { index: false, follow: false },
 };
 
 export default function BookingLookupPage() {

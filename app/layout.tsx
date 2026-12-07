@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { hotel } from "@/lib/hotel";
 import { BrandLink } from "./brand-link";
+import { SiteNav } from "./site-nav";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -21,12 +22,32 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(hotel.url),
   title: {
     default: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     template: "%s | Túi Ba Gang",
   },
   description:
     "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi 02633 837 837 để hỏi phòng trống và đặt trực tiếp.",
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: hotel.name,
+    title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
+    description:
+      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi 02633 837 837 để đặt trực tiếp.",
+    images: [
+      {
+        url: `${hotel.url}a10-anh-2026-10-08.jpg`,
+        width: 640,
+        height: 427,
+        alt: hotel.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -37,13 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="site-header">
           <div className="site-width header-inner">
             <BrandLink />
-            <nav className="site-nav" aria-label="Điều hướng chính">
-              <Link href="/phong">Phòng</Link>
-              <Link href="/gioi-thieu">Giới thiệu</Link>
-              <Link href="/vi-tri">Vị trí</Link>
-              <Link href="/tien-nghi">Tiện nghi</Link>
-              <Link href="/lien-he">Liên hệ</Link>
-            </nav>
+            <SiteNav />
             <a className="button button-header" href={hotel.phoneHref}>Đặt phòng</a>
           </div>
         </header>

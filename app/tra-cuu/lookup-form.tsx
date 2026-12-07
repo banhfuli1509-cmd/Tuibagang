@@ -3,7 +3,12 @@
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { bookingApi, bookingAvailable } from "@/lib/booking-api";
-import { bookingStatuses, displayBookingDate, type BookingReceipt } from "@/lib/booking";
+import {
+  bookingStatuses,
+  displayBookingDate,
+  isBookingReceipt,
+  type BookingReceipt,
+} from "@/lib/booking";
 import { hotel } from "@/lib/hotel";
 import { findRoom } from "@/lib/rooms";
 
@@ -30,6 +35,8 @@ export function LookupForm() {
       const [match] = await bookingApi<BookingReceipt[]>("/rest/v1/rpc/tbgang_lookup_booking", {
         method: "POST",
         body: { p_code: code },
+        validate: (data): data is BookingReceipt[] =>
+          Array.isArray(data) && data.every(isBookingReceipt),
       });
       if (match) setReceipt(match);
       else setMessage("Không tìm thấy yêu cầu. Kiểm tra lại mã tra cứu hoặc liên hệ lễ tân.");
