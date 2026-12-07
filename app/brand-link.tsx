@@ -1,0 +1,32 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRef, type MouseEvent } from "react";
+import { hotel } from "@/lib/hotel";
+
+export function BrandLink() {
+  const router = useRouter();
+  const sequence = useRef({ started: 0, count: 0 });
+
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const now = performance.now();
+    if (now - sequence.current.started > 1800 || sequence.current.count === 0) {
+      sequence.current = { started: now, count: 0 };
+    }
+    sequence.current.count += 1;
+    if (sequence.current.count === 3) {
+      sequence.current.count = 0;
+      event.preventDefault();
+      router.push("/quan-tri");
+    }
+  }
+
+  return (
+    <Link className="brand" href="/" aria-label={`${hotel.name} — Trang chủ`} onClick={handleClick}>
+      <span>Túi Ba Gang</span>
+      <span className="brand-subtitle">Central Hotel</span>
+    </Link>
+  );
+}

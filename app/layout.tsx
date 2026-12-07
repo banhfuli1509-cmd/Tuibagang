@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { hotel } from "@/lib/hotel";
+import { BrandLink } from "./brand-link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,10 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#noi-dung">Đến nội dung chính</a>
         <header className="site-header">
           <div className="site-width header-inner">
-            <Link className="brand" href="/" aria-label={`${hotel.name} — Trang chủ`}>
-              <span>Túi Ba Gang</span>
-              <span className="brand-subtitle">Central Hotel</span>
-            </Link>
+            <BrandLink />
             <nav className="site-nav" aria-label="Điều hướng chính">
               <Link href="/phong">Phòng</Link>
               <Link href="/gioi-thieu">Giới thiệu</Link>
@@ -42,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <p>{hotel.address}</p>
             </div>
             <div className="footer-links">
+              <Link href="/tra-cuu">Tra cứu đặt phòng</Link>
               <a href={hotel.phoneHref}>{hotel.phone}</a>
               <a href={hotel.facebook}>Facebook chính thức</a>
               <a href={hotel.maps}>Google Maps</a>
