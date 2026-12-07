@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { galleryItems } from "@/lib/gallery";
 import { hotel } from "@/lib/hotel";
+import { ScrollReveal } from "../scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Thư viện ảnh",
@@ -13,12 +14,13 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <section className="site-width inner-page">
+      <ScrollReveal cssOnly />
       <p className="eyebrow">Hình ảnh thực tế</p>
       <h1>Thư viện ảnh</h1>
       <p className="lede">Tổng hợp ảnh quầy lễ tân, hạng phòng và cảnh Hồ Xuân Hương gần khách sạn để bạn tham khảo trước khi đặt.</p>
       <ul className="gallery-grid">
         {galleryItems.map((item) => (
-          <li className="gallery-card" key={item.id}>
+          <li className="gallery-card" key={item.id} data-scroll-reveal>
             <figure>
               <div className="gallery-frame">
                 <Image
