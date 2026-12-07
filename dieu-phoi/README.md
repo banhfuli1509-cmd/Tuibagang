@@ -21,5 +21,4 @@ ChatGPT phụ trách lập kế hoạch, chốt phạm vi, chỉ định ngườ
 | Phiếu việc | Người phụ trách | Người nhận | Trạng thái | Hồ sơ |
 | --- | --- | --- | --- | --- |
 | [TBG-001 · Dựng bộ điều phối](04-tich-hop-phat-hanh/TBG-001.md) | Codex | Chủ dự án Túi Ba Gang | Chờ duyệt | [Bàn giao TBG-001](ban-giao/TBG-001/BAN-GIAO.md) |
-
 | [TBG-002 · Kiểm kê lệnh kiểm tra website](04-tich-hop-phat-hanh/TBG-002.md) | Codex qua Agent Orchestrator | Chủ dự án Túi Ba Gang | Chờ giao | — |
