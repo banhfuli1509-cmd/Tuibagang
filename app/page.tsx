@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { faqItems } from "@/lib/faq";
 import { galleryItems } from "@/lib/gallery";
 import { hotel } from "@/lib/hotel";
 import { HeroSlider } from "./hero-slider";
@@ -16,6 +17,7 @@ export default function HomePage() {
         "@context": "https://schema.org", "@type": ["Hotel", "LocalBusiness"],
         "@id": `${hotel.url}#hotel`, name: hotel.name, url: hotel.url,
         telephone: hotel.phone, hasMap: hotel.maps, sameAs: [hotel.facebook],
+        image: [`${hotel.url}a10-anh-2026-10-08.jpg`, `${hotel.url}ho-xuan-huong.webp`],
         address: {
           "@type": "PostalAddress", streetAddress: "63A–63B đường Ba Tháng Hai",
           addressLocality: "Phường Xuân Hương, Đà Lạt", addressRegion: "Lâm Đồng", addressCountry: "VN",
@@ -103,6 +105,23 @@ export default function HomePage() {
           <a className="text-link" href={hotel.reviews}>Đọc đánh giá trên Google</a>
         </section>
       </div>
+      <section className="site-width home-section" id="faq">
+        <div className="home-location">
+          <div>
+            <h2>Câu hỏi thường gặp</h2>
+            <p>Giải đáp nhanh về vị trí gần chợ, hạng phòng và cách đặt phòng trực tiếp.</p>
+          </div>
+          <Link className="text-link" href="/faq">Xem tất cả câu hỏi</Link>
+        </div>
+        <div className="faq-list">
+          {faqItems.slice(0, 3).map((item) => (
+            <details className="faq-item" name="tuibagang-faq-home" key={item.id}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       <section className="home-booking">
         <div className="site-width">
           <div>

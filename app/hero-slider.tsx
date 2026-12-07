@@ -103,7 +103,7 @@ export function HeroSlider() {
                   <div
                     key={slide.id}
                     id={slide.id}
-                    className="hero-slider-slide"
+                    className={`hero-slider-slide${isActive ? " is-active" : ""}`}
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`${slideIndex + 1} trên ${SLIDES.length}: ${slide.shortLabel}`}
@@ -117,6 +117,7 @@ export function HeroSlider() {
                           alt={slide.alt}
                           width={slide.width}
                           height={slide.height}
+                          sizes="(max-width: 52rem) 100vw, 55vw"
                           loading={slideIndex === 0 ? "eager" : "lazy"}
                           unoptimized
                         />
@@ -127,6 +128,7 @@ export function HeroSlider() {
                         alt={slide.alt}
                         width={slide.width}
                         height={slide.height}
+                        sizes="(max-width: 52rem) 100vw, 55vw"
                         loading="eager"
                         fetchPriority="high"
                         unoptimized
@@ -147,7 +149,10 @@ export function HeroSlider() {
               onClick={() => goTo(index - 1)}
               aria-label="Ảnh trước"
             >
-              Trước
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>Trước</span>
             </button>
             <button
               type="button"
@@ -155,7 +160,10 @@ export function HeroSlider() {
               onClick={() => goTo(index + 1)}
               aria-label="Ảnh tiếp theo"
             >
-              Sau
+              <span>Sau</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
           </div>
 
