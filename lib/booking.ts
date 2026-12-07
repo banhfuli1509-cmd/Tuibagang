@@ -33,3 +33,20 @@ export const bookingTransitions: Record<BookingStatus, BookingStatus[]> = {
 export function displayBookingDate(date: string) {
   return date.split("-").reverse().join("/");
 }
+
+export function vietnamDateOffset(days: number) {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const todayStr = formatter.format(new Date());
+  return addBookingDays(todayStr, days);
+}
+
+export function addBookingDays(dateStr: string, days: number) {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const utc = new Date(Date.UTC(year, month - 1, day + days));
+  return utc.toISOString().slice(0, 10);
+}

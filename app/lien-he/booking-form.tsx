@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { bookingApi, bookingAvailable } from "@/lib/booking-api";
-import type { BookingReceipt } from "@/lib/booking";
+import { addBookingDays, vietnamDateOffset, type BookingReceipt } from "@/lib/booking";
 import { hotel } from "@/lib/hotel";
 import { rooms } from "@/lib/rooms";
 
@@ -25,16 +25,20 @@ export function BookingForm() {
     ? (requestedSlug as string)
     : rooms[0].slug;
 
+  const tomorrow = vietnamDateOffset(1);
+  const dayAfterTomorrow = vietnamDateOffset(2);
+
   const [fullName, setFullName] = useState("");
   const [contact, setContact] = useState("");
   const [roomSlug, setRoomSlug] = useState(initialRoom);
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+  const [checkIn, setCheckIn] = useState(tomorrow);
+  const [checkOut, setCheckOut] = useState(dayAfterTomorrow);
   const [guests, setGuests] = useState("2");
   const [note, setNote] = useState("");
   const [status, setStatus] = useState<SubmitState>({ kind: "idle" });
   const activeRequest = useRef<{ key: string; fields: string } | null>(null);
   const inFlight = useRef(false);
+  const minCheckOut = checkIn ? addBookingDays(checkIn, 1) : dayAfterTomorrow;
 
   const selectedRoomName =
     rooms.find((r) => r.slug === roomSlug)?.name ?? rooms[0].name;
@@ -60,6 +64,14 @@ export function BookingForm() {
       setStatus({
         kind: "error",
         message: "Vui lòng điền họ tên, thông tin liên hệ và ngày nhận/trả phòng.",
+      });
+      return;
+    }
+
+    if (checkIn < tomorrow) {
+      setStatus({
+        kind: "error",
+        message: "Ngày nhận phòng bắt đầu từ ngày mai.",
       });
       return;
     }
@@ -173,7 +185,7 @@ export function BookingForm() {
         <p>Đã ghi nhận yêu cầu. Lễ tân sẽ xác nhận phòng trống và giá theo ngày.</p>
         <p>Mã tra cứu của bạn: <strong>{status.receipt.booking_code}</strong></p>
         <div className="actions">
-          <Link className="text-link" href="/tra-cuu">Mở trang tra cứu</Link>
+          <Link className="text-link" href={`/tra-cuu?code=${status.receipt.booking_code}`}>Mở trang tra cứu</Link>
           <button type="button" className="hero-slider-btn" onClick={() => {
             activeRequest.current = null;
             setStatus({ kind: "idle" });
@@ -251,9 +263,16 @@ export function BookingForm() {
             id="booking-checkin"
             name="checkIn"
             type="date"
+            min={tomorrow}
             required
             value={checkIn}
-            onChange={(e) => setCheckIn(e.target.value)}
+            onChange={(e) => {
+              const nextCheckIn = e.target.value;
+              setCheckIn(nextCheckIn);
+              if (nextCheckIn && checkOut <= nextCheckIn) {
+                setCheckOut(addBookingDays(nextCheckIn, 1));
+              }
+            }}
           />
         </div>
         <div className="form-field">
@@ -262,6 +281,7 @@ export function BookingForm() {
             id="booking-checkout"
             name="checkOut"
             type="date"
+            min={minCheckOut}
             required
             value={checkOut}
             onChange={(e) => setCheckOut(e.target.value)}

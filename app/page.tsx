@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { galleryItems } from "@/lib/gallery";
 import { hotel } from "@/lib/hotel";
 import { HeroSlider } from "./hero-slider";
 import { JsonLd } from "./json-ld";
@@ -50,14 +52,54 @@ export default function HomePage() {
         </div>
         <Link className="text-link" href="/vi-tri">Xem vị trí và bản đồ</Link>
       </section>
+      <section className="site-width home-section" id="gioi-thieu">
+        <div className="home-location">
+          <div>
+            <h2>Giới thiệu khách sạn</h2>
+            <p>Nằm giữa trung tâm đường Ba Tháng Hai, thuận tiện đi bộ ra chợ Đà Lạt, khu Hòa Bình và Hồ Xuân Hương. Liên hệ trực tiếp lễ tân để hỏi phòng trống và giá theo ngày.</p>
+          </div>
+          <Link className="text-link" href="/gioi-thieu">Tìm hiểu thêm</Link>
+        </div>
+      </section>
+      <section className="site-width home-section" id="thu-vien">
+        <div className="home-location">
+          <div>
+            <h2>Thư viện ảnh</h2>
+            <p>Hình ảnh quầy lễ tân, không gian phòng và khu vực quanh khách sạn.</p>
+          </div>
+          <Link className="text-link" href="/thu-vien">Xem tất cả ảnh</Link>
+        </div>
+        <ul className="gallery-grid">
+          {galleryItems.slice(0, 4).map((item) => (
+            <li className="gallery-card" key={item.id}>
+              <figure>
+                <div className="gallery-frame">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    unoptimized
+                  />
+                </div>
+                <figcaption>
+                  {item.caption} · <a href={item.sourceHref}>{item.sourceLabel}</a>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="site-width home-support">
         <section>
           <h2>Tiện nghi</h2>
           <p>Thông tin cần hỏi trước chuyến đi, từ Wi-Fi đến chỗ đỗ xe.</p>
           <Link className="text-link" href="/tien-nghi">Xem thông tin tiện nghi</Link>
         </section>
-        <section>
+        <section id="danh-gia">
           <h2>Đánh giá của khách</h2>
+          <p>Xem nhận xét thực tế từ khách đã lưu trú trên hồ sơ Google của khách sạn trước khi đặt phòng.</p>
           <a className="text-link" href={hotel.reviews}>Đọc đánh giá trên Google</a>
         </section>
       </div>

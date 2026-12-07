@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { LookupForm } from "./lookup-form";
 
 export const metadata: Metadata = {
@@ -12,7 +13,9 @@ export default function BookingLookupPage() {
     <section className="site-width inner-page">
       <h1>Tra cứu đặt phòng</h1>
       <div className="detail-panel">
-        <LookupForm />
+        <Suspense fallback={<p>Đang tải biểu mẫu tra cứu...</p>}>
+          <LookupForm />
+        </Suspense>
         <div className="actions">
           <Link className="text-link" href="/lien-he#yeu-cau-dat-phong">Tạo yêu cầu đặt phòng</Link>
         </div>
