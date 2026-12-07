@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { bookingApi, bookingAvailable } from "@/lib/booking-api";
+import type { BookingReceipt } from "@/lib/booking";
 import { hotel } from "@/lib/hotel";
 import { rooms } from "@/lib/rooms";
 
@@ -12,6 +15,7 @@ type SubmitState =
   | { kind: "submitting" }
   | { kind: "error"; message: string }
   | { kind: "sent"; message: string }
+  | { kind: "recorded"; receipt: BookingReceipt }
   | { kind: "manual"; summary: string; copied: boolean };
 
 export function BookingForm() {
@@ -29,6 +33,8 @@ export function BookingForm() {
   const [guests, setGuests] = useState("2");
   const [note, setNote] = useState("");
   const [status, setStatus] = useState<SubmitState>({ kind: "idle" });
+  const activeRequest = useRef<{ key: string; fields: string } | null>(null);
+  const inFlight = useRef(false);
 
   const selectedRoomName =
     rooms.find((r) => r.slug === roomSlug)?.name ?? rooms[0].name;
@@ -48,6 +54,7 @@ export function BookingForm() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (inFlight.current || status.kind === "recorded") return;
 
     if (!fullName.trim() || !contact.trim() || !checkIn || !checkOut) {
       setStatus({
@@ -62,6 +69,40 @@ export function BookingForm() {
         kind: "error",
         message: "Ngày trả phòng cần sau ngày nhận phòng ít nhất 1 đêm.",
       });
+      return;
+    }
+
+    if (bookingAvailable) {
+      const fields = {
+        p_full_name: fullName.trim(),
+        p_contact: contact.trim(),
+        p_room_slug: roomSlug,
+        p_check_in: checkIn,
+        p_check_out: checkOut,
+        p_guests: Number(guests),
+        p_note: note.trim(),
+      };
+      const serialized = JSON.stringify(fields);
+      if (activeRequest.current?.fields !== serialized) {
+        activeRequest.current = { fields: serialized, key: crypto.randomUUID() };
+      }
+      inFlight.current = true;
+      setStatus({ kind: "submitting" });
+      try {
+        const [receipt] = await bookingApi<BookingReceipt[]>("/rest/v1/rpc/tbgang_create_booking", {
+          method: "POST",
+          body: { ...fields, p_request_id: activeRequest.current.key },
+        });
+        if (!receipt) throw new Error("Missing booking receipt");
+        setStatus({ kind: "recorded", receipt });
+      } catch {
+        setStatus({
+          kind: "error",
+          message: `Chưa nhận được mã tra cứu. Kiểm tra ngày lưu trú và thử lại với cùng thông tin, hoặc gọi ${hotel.phone}.`,
+        });
+      } finally {
+        inFlight.current = false;
+      }
       return;
     }
 
@@ -126,6 +167,22 @@ export function BookingForm() {
     }
   };
 
+  if (status.kind === "recorded") {
+    return (
+      <div className="notice" role="status">
+        <p>Đã ghi nhận yêu cầu. Lễ tân sẽ xác nhận phòng trống và giá theo ngày.</p>
+        <p>Mã tra cứu của bạn: <strong>{status.receipt.booking_code}</strong></p>
+        <div className="actions">
+          <Link className="text-link" href="/tra-cuu">Mở trang tra cứu</Link>
+          <button type="button" className="hero-slider-btn" onClick={() => {
+            activeRequest.current = null;
+            setStatus({ kind: "idle" });
+          }}>Tạo yêu cầu khác</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <form className="booking-form" onSubmit={handleSubmit} noValidate>
       <div className="form-grid">
@@ -136,6 +193,7 @@ export function BookingForm() {
             name="fullName"
             type="text"
             autoComplete="name"
+            maxLength={120}
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -149,6 +207,7 @@ export function BookingForm() {
             name="contact"
             type="text"
             autoComplete="tel"
+            maxLength={160}
             required
             value={contact}
             onChange={(e) => setContact(e.target.value)}
@@ -216,6 +275,7 @@ export function BookingForm() {
           id="booking-note"
           name="note"
           rows={3}
+          maxLength={1000}
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Giờ dự kiến nhận phòng, yêu cầu tầng hoặc giường..."
