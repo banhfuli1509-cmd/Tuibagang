@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { bookingApi, bookingAvailable } from "@/lib/booking-api";
 import { bookingStatuses, displayBookingDate, type BookingReceipt } from "@/lib/booking";
@@ -7,13 +8,16 @@ import { hotel } from "@/lib/hotel";
 import { findRoom } from "@/lib/rooms";
 
 export function LookupForm() {
+  const searchParams = useSearchParams();
+  const initialCode = searchParams.get("code") ?? "";
+  const [codeInput, setCodeInput] = useState(initialCode);
   const [receipt, setReceipt] = useState<BookingReceipt | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function lookup(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const code = String(new FormData(event.currentTarget).get("code") ?? "").trim();
+    const code = codeInput.trim();
     if (loading) return;
     setReceipt(null);
     setMessage("");
@@ -45,7 +49,7 @@ export function LookupForm() {
       <form className="booking-form" onSubmit={lookup}>
         <div className="form-field">
           <label htmlFor="booking-code">Mã tra cứu</label>
-          <input id="booking-code" name="code" required maxLength={40} autoComplete="off" spellCheck={false} />
+          <input id="booking-code" name="code" required maxLength={40} autoComplete="off" spellCheck={false} value={codeInput} onChange={(e) => setCodeInput(e.target.value)} />
         </div>
         <div className="actions"><button type="submit" className="button" disabled={loading}>Tra cứu</button></div>
       </form>
