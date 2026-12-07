@@ -124,3 +124,28 @@ test("bookingTransitions and HTTP error mapping match contract", () => {
   assert.equal(mapHttpStatusToErrorCode(422), "BAD_REQUEST");
   assert.equal(mapHttpStatusToErrorCode(500), "SERVER_ERROR");
 });
+
+test("bookingApi preserves a Supabase Auth error code alongside the HTTP status", async (t) => {
+  const previousUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const previousKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://booking.test.invalid";
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_test";
+  t.after(() => {
+    if (previousUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = previousUrl;
+    if (previousKey === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    else process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = previousKey;
+  });
+
+  const { bookingApi, BookingApiError } = await import("../lib/booking-api.ts?auth-contract");
+  t.mock.method(globalThis, "fetch", async () => Response.json(
+    { error_code: "invalid_credentials" },
+    { status: 400 },
+  ));
+
+  await assert.rejects(
+    bookingApi("/auth/v1/token?grant_type=password", { method: "POST" }),
+    error => error instanceof BookingApiError && error.status === 400 &&
+      error.code === "BAD_REQUEST" && error.providerCode === "invalid_credentials",
+  );
+});

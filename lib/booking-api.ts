@@ -17,12 +17,14 @@ export type BookingApiErrorCode =
 export class BookingApiError extends Error {
   readonly code: BookingApiErrorCode;
   readonly status?: number;
+  readonly providerCode?: string;
 
-  constructor(code: BookingApiErrorCode, message: string, status?: number) {
+  constructor(code: BookingApiErrorCode, message: string, status?: number, providerCode?: string) {
     super(message);
     this.name = "BookingApiError";
     this.code = code;
     this.status = status;
+    this.providerCode = providerCode;
   }
 }
 
@@ -47,9 +49,11 @@ export async function bookingApi<T>(
   }
 
   const { method = "GET", body, token, validate } = options;
-  let response: Response;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+
   try {
-    response = await fetch(`${url}${path}`, {
+    const response = await fetch(`${url}${path}`, {
       method,
       cache: "no-store",
       headers: {
@@ -59,24 +63,31 @@ export async function bookingApi<T>(
         ...(method === "PATCH" ? { Prefer: "return=representation" } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
-      signal: AbortSignal.timeout(12000),
+      signal: controller.signal,
+    }).catch(() => {
+      throw new BookingApiError("NETWORK_ERROR", "Unable to reach booking API");
     });
-  } catch {
-    throw new BookingApiError("NETWORK_ERROR", "Unable to reach booking API");
-  }
 
-  if (!response.ok) {
-    throw new BookingApiError(
-      mapHttpStatusToErrorCode(response.status),
-      `Booking API returned ${response.status}`,
-      response.status,
-    );
-  }
+    if (!response.ok) {
+      const error: unknown = await response.json().catch(() => null);
+      const providerCode = error && typeof error === "object" && "error_code" in error &&
+        typeof error.error_code === "string" ? error.error_code : undefined;
+      throw new BookingApiError(
+        mapHttpStatusToErrorCode(response.status),
+        `Booking API returned ${response.status}`,
+        response.status,
+        providerCode,
+      );
+    }
 
-  const data: unknown = await response.json();
-  if (validate && !validate(data)) {
-    throw new BookingApiError("INVALID_RESPONSE", "Booking API returned unexpected payload");
+    const data: unknown = await response.json().catch(() => {
+      throw new BookingApiError("INVALID_RESPONSE", "Booking API returned invalid JSON");
+    });
+    if (validate && !validate(data)) {
+      throw new BookingApiError("INVALID_RESPONSE", "Booking API returned unexpected payload");
+    }
+    return data as T;
+  } finally {
+    clearTimeout(timeout);
   }
-
-  return data as T;
 }
