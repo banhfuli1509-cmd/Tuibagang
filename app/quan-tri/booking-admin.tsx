@@ -1,33 +1,45 @@
 "use client";
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import { BookingHttpError, bookingApi, bookingAvailable } from "@/lib/booking-api";
-import { bookingStatuses, bookingTransitions, displayBookingDate, type AdminBooking, type BookingStatus } from "@/lib/booking";
+import { BookingApiError, bookingApi, bookingAvailable } from "@/lib/booking-api";
+import {
+  bookingStatuses,
+  bookingTransitions,
+  displayBookingDate,
+  isAdminBooking,
+  type AdminBooking,
+  type BookingStatus,
+} from "@/lib/booking";
 import { findRoom } from "@/lib/rooms";
 
 const pageSize = 20;
 const bookingsPath = "/rest/v1/tbgang_bookings";
 const columns = "id,booking_code,room_slug,check_in,check_out,guests,status,full_name,contact,note";
 
+type StatusFilter = "all" | BookingStatus;
+
 const subscribeToHydration = () => () => {};
 
 function signInErrorMessage(error: unknown) {
-  if (error instanceof BookingHttpError) {
-    if (error.code === "invalid_credentials") return "Email hoặc mật khẩu không đúng.";
-    if (error.code === "email_not_confirmed") return "Email của tài khoản chưa được xác nhận.";
+  if (error instanceof BookingApiError && error.status !== undefined) {
+    if (error.providerCode === "invalid_credentials") return "Email hoặc mật khẩu không đúng.";
+    if (error.providerCode === "email_not_confirmed") return "Email của tài khoản chưa được xác nhận.";
     if (error.status === 429) return "Có quá nhiều lần đăng nhập. Vui lòng đợi rồi thử lại.";
     return "Supabase chưa chấp nhận đăng nhập. Vui lòng thử lại sau.";
   }
   return "Chưa nhận được phản hồi đăng nhập. Kiểm tra kết nối rồi thử lại.";
 }
 
-async function fetchBookings(token: string, page: number) {
-  const rows = await bookingApi<AdminBooking[]>(
-    `${bookingsPath}?select=${columns}&order=created_at.desc,id.desc&limit=${pageSize + 1}&offset=${page * pageSize}`,
-    { token },
+function fetchBookings(token: string, page: number, filter: StatusFilter) {
+  const statusQuery = filter === "all" ? "" : `&status=eq.${filter}`;
+  return bookingApi<AdminBooking[]>(
+    `${bookingsPath}?select=${columns}${statusQuery}&order=created_at.desc,id.desc&limit=${pageSize + 1}&offset=${page * pageSize}`,
+    {
+      token,
+      validate: (data): data is AdminBooking[] =>
+        Array.isArray(data) && data.every(isAdminBooking),
+    },
   );
-  if (!Array.isArray(rows)) throw new Error("Invalid booking list");
-  return rows;
 }
 
 export function BookingAdmin() {
@@ -35,6 +47,7 @@ export function BookingAdmin() {
   const [token, setToken] = useState("");
   const [bookings, setBookings] = useState<AdminBooking[] | null>(null);
   const [page, setPage] = useState(0);
+  const [filter, setFilter] = useState<StatusFilter>("all");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -65,14 +78,17 @@ export function BookingAdmin() {
       const session = await bookingApi<{ access_token: string }>("/auth/v1/token?grant_type=password", {
         method: "POST",
         body: { email, password },
+        validate: (data): data is { access_token: string } =>
+          Boolean(data && typeof data === "object" && "access_token" in data &&
+            typeof data.access_token === "string" && data.access_token),
       });
-      if (!session?.access_token) throw new Error("Missing access token");
 
       phase = "permission";
       const allowed = await bookingApi<boolean>("/rest/v1/rpc/tbgang_is_booking_admin", {
         method: "POST",
         body: {},
         token: session.access_token,
+        validate: (data): data is boolean => typeof data === "boolean",
       });
       if (allowed !== true) {
         setMessage("Tài khoản chưa được cấp quyền quản trị đặt phòng.");
@@ -81,9 +97,10 @@ export function BookingAdmin() {
 
       phase = "bookings";
       setPage(0);
+      setFilter("all");
       setBookings(null);
       setToken(session.access_token);
-      setBookings(await fetchBookings(session.access_token, 0));
+      setBookings(await fetchBookings(session.access_token, 0, "all"));
     } catch (error) {
       if (phase === "credentials") setMessage(signInErrorMessage(error));
       if (phase === "permission") setMessage("Đã xác thực tài khoản nhưng chưa kiểm tra được quyền quản trị. Vui lòng thử lại.");
@@ -94,12 +111,13 @@ export function BookingAdmin() {
     }
   }
 
-  async function loadPage(nextPage: number) {
+  async function loadPage(nextPage: number, nextFilter: StatusFilter = filter) {
     setBusy(true);
     setMessage("");
     try {
-      setBookings(await fetchBookings(token, nextPage));
+      setBookings(await fetchBookings(token, nextPage, nextFilter));
       setPage(nextPage);
+      setFilter(nextFilter);
     } catch {
       setMessage("Chưa tải được danh sách. Hãy làm mới hoặc đăng nhập lại nếu phiên đã hết hạn.");
     } finally {
@@ -113,13 +131,25 @@ export function BookingAdmin() {
     try {
       const [updated] = await bookingApi<AdminBooking[]>(
         `${bookingsPath}?id=eq.${booking.id}&status=eq.${booking.status}&select=${columns}`,
-        { method: "PATCH", body: { status }, token },
+        {
+          method: "PATCH",
+          body: { status },
+          token,
+          validate: (data): data is AdminBooking[] =>
+            Array.isArray(data) && data.every(isAdminBooking),
+        },
       );
       if (!updated) {
         setMessage("Yêu cầu đã thay đổi hoặc phiên đã hết hạn. Hãy làm mới danh sách.");
         return;
       }
-      setBookings(current => current?.map(row => row.id === updated.id ? updated : row) ?? null);
+      setBookings(current => {
+        if (!current) return null;
+        if (filter !== "all" && updated.status !== filter) {
+          return current.filter(row => row.id !== updated.id);
+        }
+        return current.map(row => row.id === updated.id ? updated : row);
+      });
     } catch {
       setMessage("Chưa cập nhật được trạng thái. Hãy làm mới danh sách hoặc đăng nhập lại.");
     } finally {
@@ -162,6 +192,20 @@ export function BookingAdmin() {
       <div className="actions">
         <button type="button" className="hero-slider-btn" disabled={busy} onClick={() => loadPage(page)}>Làm mới</button>
         <button type="button" className="hero-slider-btn" disabled={busy} onClick={signOut}>Đăng xuất</button>
+      </div>
+      <div className="actions" role="group" aria-label="Lọc theo trạng thái">
+        {(["all", "pending", "confirmed", "completed", "cancelled"] as const).map((item) => (
+          <button
+            key={item}
+            type="button"
+            className="hero-slider-btn"
+            aria-pressed={filter === item}
+            disabled={busy}
+            onClick={() => loadPage(0, item)}
+          >
+            {item === "all" ? "Tất cả" : bookingStatuses[item]}
+          </button>
+        ))}
       </div>
       {message && <p className="notice" role="alert">{message}</p>}
       <section aria-busy={busy} aria-label="Danh sách yêu cầu đặt phòng">

@@ -7,6 +7,16 @@ export const bookingStatuses = {
 
 export type BookingStatus = keyof typeof bookingStatuses;
 
+export type BookingInput = {
+  fullName: string;
+  contact: string;
+  roomSlug: string;
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  note: string;
+};
+
 export type BookingReceipt = {
   booking_code: string;
   room_slug: string;
@@ -23,6 +33,10 @@ export type AdminBooking = BookingReceipt & {
   note: string | null;
 };
 
+export type ValidationResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; code: "VALIDATION_ERROR"; message: string };
+
 export const bookingTransitions: Record<BookingStatus, BookingStatus[]> = {
   pending: ["confirmed", "cancelled"],
   confirmed: ["completed", "cancelled"],
@@ -30,6 +44,136 @@ export const bookingTransitions: Record<BookingStatus, BookingStatus[]> = {
   cancelled: [],
 };
 
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const BOOKING_CODE_RE = /^[a-f0-9]{32}$/i;
+const ALLOWED_ROOM_SLUGS = new Set(["phong-doi", "phong-gia-dinh"]);
+
 export function displayBookingDate(date: string) {
   return date.split("-").reverse().join("/");
+}
+
+export function vietnamDateOffset(days: number, now = new Date()) {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const todayStr = formatter.format(now);
+  return addBookingDays(todayStr, days);
+}
+
+export function addBookingDays(dateStr: string, days: number) {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const utc = new Date(Date.UTC(year, month - 1, day + days));
+  return utc.toISOString().slice(0, 10);
+}
+
+export function validateBookingInput(
+  input: BookingInput,
+  minCheckInDate = vietnamDateOffset(1),
+): ValidationResult<BookingInput> {
+  const fullName = input.fullName.trim();
+  const contact = input.contact.trim();
+  const note = input.note.trim();
+
+  if (!fullName || !contact || !input.checkIn || !input.checkOut) {
+    return {
+      ok: false,
+      code: "VALIDATION_ERROR",
+      message: "Vui lòng điền họ tên, thông tin liên hệ và ngày nhận/trả phòng.",
+    };
+  }
+
+  if (fullName.length > 120 || contact.length > 160 || note.length > 1000) {
+    return {
+      ok: false,
+      code: "VALIDATION_ERROR",
+      message: "Thông tin nhập vượt quá độ dài cho phép.",
+    };
+  }
+
+  if (!ALLOWED_ROOM_SLUGS.has(input.roomSlug)) {
+    return {
+      ok: false,
+      code: "VALIDATION_ERROR",
+      message: "Hạng phòng không hợp lệ.",
+    };
+  }
+
+  if (!ISO_DATE_RE.test(input.checkIn) || !ISO_DATE_RE.test(input.checkOut)) {
+    return {
+      ok: false,
+      code: "VALIDATION_ERROR",
+      message: "Định dạng ngày nhận/trả phòng không hợp lệ.",
+    };
+  }
+
+  if (input.checkIn < minCheckInDate) {
+    return {
+      ok: false,
+      code: "VALIDATION_ERROR",
+      message: "Ngày nhận phòng bắt đầu từ ngày mai.",
+    };
+  }
+
+  if (input.checkOut <= input.checkIn) {
+    return {
+      ok: false,
+      code: "VALIDATION_ERROR",
+      message: "Ngày trả phòng cần sau ngày nhận phòng ít nhất 1 đêm.",
+    };
+  }
+
+  if (!Number.isInteger(input.guests) || input.guests < 1 || input.guests > 6) {
+    return {
+      ok: false,
+      code: "VALIDATION_ERROR",
+      message: "Số khách hợp lệ từ 1 đến 6.",
+    };
+  }
+
+  return {
+    ok: true,
+    data: {
+      fullName,
+      contact,
+      roomSlug: input.roomSlug,
+      checkIn: input.checkIn,
+      checkOut: input.checkOut,
+      guests: input.guests,
+      note,
+    },
+  };
+}
+
+export function isBookingReceipt(value: unknown): value is BookingReceipt {
+  if (!value || typeof value !== "object") return false;
+  const v = value as Record<string, unknown>;
+  return (
+    typeof v.booking_code === "string" &&
+    BOOKING_CODE_RE.test(v.booking_code) &&
+    typeof v.room_slug === "string" &&
+    ALLOWED_ROOM_SLUGS.has(v.room_slug) &&
+    typeof v.check_in === "string" &&
+    ISO_DATE_RE.test(v.check_in) &&
+    typeof v.check_out === "string" &&
+    ISO_DATE_RE.test(v.check_out) &&
+    typeof v.guests === "number" &&
+    Number.isInteger(v.guests) &&
+    typeof v.status === "string" &&
+    v.status in bookingStatuses
+  );
+}
+
+export function isAdminBooking(value: unknown): value is AdminBooking {
+  if (!isBookingReceipt(value)) return false;
+  const v = value as Record<string, unknown>;
+  return (
+    typeof v.id === "string" &&
+    v.id.length > 0 &&
+    typeof v.full_name === "string" &&
+    typeof v.contact === "string" &&
+    (v.note === null || typeof v.note === "string")
+  );
 }

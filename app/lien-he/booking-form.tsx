@@ -4,7 +4,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { bookingApi, bookingAvailable } from "@/lib/booking-api";
-import type { BookingReceipt } from "@/lib/booking";
+import {
+  addBookingDays,
+  isBookingReceipt,
+  validateBookingInput,
+  vietnamDateOffset,
+  type BookingReceipt,
+} from "@/lib/booking";
 import { hotel } from "@/lib/hotel";
 import { rooms } from "@/lib/rooms";
 
@@ -15,7 +21,7 @@ type SubmitState =
   | { kind: "submitting" }
   | { kind: "error"; message: string }
   | { kind: "sent"; message: string }
-  | { kind: "recorded"; receipt: BookingReceipt }
+  | { kind: "recorded"; receipt: BookingReceipt; copiedCode?: boolean }
   | { kind: "manual"; summary: string; copied: boolean };
 
 export function BookingForm() {
@@ -25,16 +31,20 @@ export function BookingForm() {
     ? (requestedSlug as string)
     : rooms[0].slug;
 
+  const tomorrow = vietnamDateOffset(1);
+  const dayAfterTomorrow = vietnamDateOffset(2);
+
   const [fullName, setFullName] = useState("");
   const [contact, setContact] = useState("");
   const [roomSlug, setRoomSlug] = useState(initialRoom);
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+  const [checkIn, setCheckIn] = useState(tomorrow);
+  const [checkOut, setCheckOut] = useState(dayAfterTomorrow);
   const [guests, setGuests] = useState("2");
   const [note, setNote] = useState("");
   const [status, setStatus] = useState<SubmitState>({ kind: "idle" });
   const activeRequest = useRef<{ key: string; fields: string } | null>(null);
   const inFlight = useRef(false);
+  const minCheckOut = checkIn ? addBookingDays(checkIn, 1) : dayAfterTomorrow;
 
   const selectedRoomName =
     rooms.find((r) => r.slug === roomSlug)?.name ?? rooms[0].name;
@@ -56,31 +66,38 @@ export function BookingForm() {
     event.preventDefault();
     if (inFlight.current || status.kind === "recorded") return;
 
-    if (!fullName.trim() || !contact.trim() || !checkIn || !checkOut) {
+    const validation = validateBookingInput(
+      {
+        fullName,
+        contact,
+        roomSlug,
+        checkIn,
+        checkOut,
+        guests: Number(guests),
+        note,
+      },
+      tomorrow,
+    );
+
+    if (!validation.ok) {
       setStatus({
         kind: "error",
-        message: "Vui lòng điền họ tên, thông tin liên hệ và ngày nhận/trả phòng.",
+        message: validation.message,
       });
       return;
     }
 
-    if (checkOut <= checkIn) {
-      setStatus({
-        kind: "error",
-        message: "Ngày trả phòng cần sau ngày nhận phòng ít nhất 1 đêm.",
-      });
-      return;
-    }
+    const valid = validation.data;
 
     if (bookingAvailable) {
       const fields = {
-        p_full_name: fullName.trim(),
-        p_contact: contact.trim(),
-        p_room_slug: roomSlug,
-        p_check_in: checkIn,
-        p_check_out: checkOut,
-        p_guests: Number(guests),
-        p_note: note.trim(),
+        p_full_name: valid.fullName,
+        p_contact: valid.contact,
+        p_room_slug: valid.roomSlug,
+        p_check_in: valid.checkIn,
+        p_check_out: valid.checkOut,
+        p_guests: valid.guests,
+        p_note: valid.note,
       };
       const serialized = JSON.stringify(fields);
       if (activeRequest.current?.fields !== serialized) {
@@ -89,10 +106,13 @@ export function BookingForm() {
       inFlight.current = true;
       setStatus({ kind: "submitting" });
       try {
-        const [receipt] = await bookingApi<BookingReceipt[]>("/rest/v1/rpc/tbgang_create_booking", {
+        const rows = await bookingApi<BookingReceipt[]>("/rest/v1/rpc/tbgang_create_booking", {
           method: "POST",
           body: { ...fields, p_request_id: activeRequest.current.key },
+          validate: (data): data is BookingReceipt[] =>
+            Array.isArray(data) && data.every(isBookingReceipt),
         });
+        const [receipt] = rows;
         if (!receipt) throw new Error("Missing booking receipt");
         setStatus({ kind: "recorded", receipt });
       } catch {
@@ -167,13 +187,31 @@ export function BookingForm() {
     }
   };
 
+  const handleCopyBookingCode = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      if (status.kind === "recorded") {
+        setStatus({ ...status, copiedCode: true });
+      }
+    } catch {
+      // Clipboard may be unavailable in restricted contexts.
+    }
+  };
+
   if (status.kind === "recorded") {
     return (
       <div className="notice" role="status">
         <p>Đã ghi nhận yêu cầu. Lễ tân sẽ xác nhận phòng trống và giá theo ngày.</p>
         <p>Mã tra cứu của bạn: <strong>{status.receipt.booking_code}</strong></p>
         <div className="actions">
-          <Link className="text-link" href="/tra-cuu">Mở trang tra cứu</Link>
+          <button
+            type="button"
+            className="hero-slider-btn"
+            onClick={() => handleCopyBookingCode(status.receipt.booking_code)}
+          >
+            {status.copiedCode ? "Đã sao chép mã" : "Sao chép mã tra cứu"}
+          </button>
+          <Link className="text-link" href={`/tra-cuu?code=${status.receipt.booking_code}`}>Mở trang tra cứu</Link>
           <button type="button" className="hero-slider-btn" onClick={() => {
             activeRequest.current = null;
             setStatus({ kind: "idle" });
@@ -251,9 +289,16 @@ export function BookingForm() {
             id="booking-checkin"
             name="checkIn"
             type="date"
+            min={tomorrow}
             required
             value={checkIn}
-            onChange={(e) => setCheckIn(e.target.value)}
+            onChange={(e) => {
+              const nextCheckIn = e.target.value;
+              setCheckIn(nextCheckIn);
+              if (nextCheckIn && checkOut <= nextCheckIn) {
+                setCheckOut(addBookingDays(nextCheckIn, 1));
+              }
+            }}
           />
         </div>
         <div className="form-field">
@@ -262,6 +307,7 @@ export function BookingForm() {
             id="booking-checkout"
             name="checkOut"
             type="date"
+            min={minCheckOut}
             required
             value={checkOut}
             onChange={(e) => setCheckOut(e.target.value)}
