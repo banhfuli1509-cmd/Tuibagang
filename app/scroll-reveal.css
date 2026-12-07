@@ -1,0 +1,22 @@
+/* fadeInUp adapted from Animate.css 3.7.2 (Daniel Eden, MIT).
+   https://github.com/animate-css/animate.css/blob/3.7.2/source/fading_entrances/fadeInUp.css */
+@keyframes tbgang-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="waiting"]:not(:target, :focus-within) {
+    opacity: 0;
+  }
+
+  [data-reveal-state="css"]:not(:target, :focus-within) {
+    animation: tbgang-fade-in-up 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}

@@ -7,12 +7,14 @@ import { hotel } from "@/lib/hotel";
 import { HeroSlider } from "./hero-slider";
 import { JsonLd } from "./json-ld";
 import { RoomCards } from "./room-cards";
+import { ScrollReveal } from "./scroll-reveal";
 
 export const metadata: Metadata = { alternates: { canonical: hotel.url } };
 
 export default function HomePage() {
   return (
     <>
+      <ScrollReveal />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": ["Hotel", "LocalBusiness"],
         "@id": `${hotel.url}#hotel`, name: hotel.name, url: hotel.url,
@@ -36,25 +38,25 @@ export default function HomePage() {
         <HeroSlider />
       </section>
       <section className="home-facts" aria-label="Thông tin lưu trú">
-        <ul className="site-width">
+        <ul className="site-width" data-scroll-reveal>
           <li><strong>Khoảng 6 phút đi bộ</strong><span>Đến chợ Đà Lạt (400 m theo Google Maps)</span></li>
           <li><strong>Trung tâm Đà Lạt</strong><span>Gần khu Hòa Bình và Hồ Xuân Hương</span></li>
           <li><strong>Đặt trực tiếp với lễ tân</strong><a href={hotel.phoneHref}>{hotel.phone}</a></li>
         </ul>
       </section>
-      <section className="site-width home-section home-rooms" id="hang-phong">
+      <section className="site-width home-section home-rooms" id="hang-phong" data-scroll-reveal>
         <h2>Hạng phòng</h2>
         <p>Chọn hạng phòng để xem chi tiết và hỏi lễ tân theo ngày lưu trú.</p>
         <RoomCards />
       </section>
-      <section className="site-width home-section home-location">
+      <section className="site-width home-section home-location" data-scroll-reveal>
         <div>
           <h2>Vị trí &amp; Đà Lạt</h2>
           <p>{hotel.address}</p>
         </div>
         <Link className="text-link" href="/vi-tri">Xem vị trí và bản đồ</Link>
       </section>
-      <section className="site-width home-section" id="gioi-thieu">
+      <section className="site-width home-section" id="gioi-thieu" data-scroll-reveal>
         <div className="home-location">
           <div>
             <h2>Giới thiệu khách sạn</h2>
@@ -63,7 +65,7 @@ export default function HomePage() {
           <Link className="text-link" href="/gioi-thieu">Tìm hiểu thêm</Link>
         </div>
       </section>
-      <section className="site-width home-section" id="thu-vien">
+      <section className="site-width home-section" id="thu-vien" data-scroll-reveal>
         <div className="home-location">
           <div>
             <h2>Thư viện ảnh</h2>
@@ -94,18 +96,18 @@ export default function HomePage() {
         </ul>
       </section>
       <div className="site-width home-support">
-        <section>
+        <section data-scroll-reveal>
           <h2>Tiện nghi</h2>
           <p>Thông tin cần hỏi trước chuyến đi, từ Wi-Fi đến chỗ đỗ xe.</p>
           <Link className="text-link" href="/tien-nghi">Xem thông tin tiện nghi</Link>
         </section>
-        <section id="danh-gia">
+        <section id="danh-gia" data-scroll-reveal>
           <h2>Đánh giá của khách</h2>
           <p>Xem nhận xét thực tế từ khách đã lưu trú trên hồ sơ Google của khách sạn trước khi đặt phòng.</p>
           <a className="text-link" href={hotel.reviews}>Đọc đánh giá trên Google</a>
         </section>
       </div>
-      <section className="site-width home-section" id="faq">
+      <section className="site-width home-section" id="faq" data-scroll-reveal>
         <div className="home-location">
           <div>
             <h2>Câu hỏi thường gặp</h2>
@@ -123,7 +125,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="home-booking">
-        <div className="site-width">
+        <div className="site-width" data-scroll-reveal>
           <div>
             <h2>Đặt phòng trực tiếp</h2>
             <p>Gọi lễ tân để hỏi giá và tình trạng phòng theo ngày.</p>
