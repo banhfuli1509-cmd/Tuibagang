@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hotel } from "@/lib/hotel";
@@ -35,10 +36,42 @@ export default async function RoomPage({ params }: RoomPageProps) {
       <Link className="text-link breadcrumb" href="/phong">← Tất cả hạng phòng</Link>
       <h1>{room.name}</h1>
       <p className="lede">{room.summary}</p>
+      <div className="room-gallery">
+        {room.images.map((image) => (
+          <figure className="room-gallery-item" key={image.src}>
+            <div className="room-gallery-frame">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                unoptimized
+              />
+            </div>
+            <figcaption>{image.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
       <div className="detail-panel">
-        <h2>Hỏi phòng trống và giá</h2>
-        <p>Cho lễ tân biết ngày đến, ngày đi và số khách để được tư vấn sức chứa, tiện nghi và giá theo ngày.</p>
-        <a className="button" href={hotel.phoneHref}>Gọi đặt phòng</a>
+        <h2>Thông tin hạng phòng &amp; hỏi giá theo ngày</h2>
+        <dl>
+          <div>
+            <dt>Sức chứa</dt>
+            <dd>{room.capacityLabel}</dd>
+          </div>
+          <div>
+            <dt>Bố trí</dt>
+            <dd>{room.beddingNote}</dd>
+          </div>
+          <div>
+            <dt>Giá &amp; tình trạng phòng</dt>
+            <dd>{room.bookingNote}</dd>
+          </div>
+        </dl>
+        <div className="actions">
+          <a className="button" href={hotel.phoneHref}>Gọi đặt phòng</a>
+          <Link className="text-link" href={`/lien-he?phong=${room.slug}#yeu-cau-dat-phong`}>Gửi yêu cầu đặt phòng</Link>
+        </div>
       </div>
     </section>
   );

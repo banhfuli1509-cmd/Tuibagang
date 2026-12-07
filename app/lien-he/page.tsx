@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { hotel } from "@/lib/hotel";
+import { BookingForm } from "./booking-form";
 
 export const metadata: Metadata = {
   title: "Liên hệ và đặt phòng",
@@ -16,12 +18,17 @@ export default function ContactPage() {
         <div className="detail-panel">
           <h2>{hotel.name}</h2>
           <address>{hotel.address}</address>
-          <a className="text-link" href={hotel.facebook}>Facebook chính thức <span aria-hidden="true">↗</span></a>
+          <div className="actions">
+            <a className="button" href={hotel.phoneHref}>Gọi {hotel.phone}</a>
+            <a className="text-link" href={hotel.facebook}>Facebook chính thức <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div className="detail-panel" id="yeu-cau-dat-phong">
           <h2>Yêu cầu đặt phòng</h2>
-          <p>Gọi lễ tân để hỏi phòng trống và giá cho ngày bạn dự định đến.</p>
-          <a className="button" href={hotel.phoneHref}>{hotel.phone}</a>
+          <p>Điền thông tin lưu trú dự kiến hoặc gọi trực tiếp lễ tân để hỏi phòng trống và giá theo ngày.</p>
+          <Suspense fallback={<p>Đang tải biểu mẫu yêu cầu đặt phòng...</p>}>
+            <BookingForm />
+          </Suspense>
         </div>
       </div>
     </section>

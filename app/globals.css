@@ -456,6 +456,117 @@ h2 {
   font-weight: 600;
 }
 
+.room-card-media {
+  display: block;
+  margin-block-end: 1rem;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background: var(--panel);
+  aspect-ratio: 4 / 3;
+}
+
+.room-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.15rem;
+  margin-block-start: 0.35rem;
+}
+
+.room-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+
+.room-gallery-frame {
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: var(--panel);
+  aspect-ratio: 4 / 3;
+}
+
+.room-gallery-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-gallery-item figcaption {
+  margin-block-start: 0.45rem;
+  color: var(--soft-ink);
+  font-size: 0.84rem;
+}
+
+.booking-form {
+  margin-block-start: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.form-field-full {
+  margin-block-start: 0.85rem;
+}
+
+.form-field label {
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.35rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.form-feedback-error {
+  border-inline-start-color: #9e2a2b;
+  color: #6b1d1d;
+}
+
+.booking-summary-preview {
+  margin-block-start: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  background: #fffdf9;
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  font-size: 0.86rem;
+  white-space: pre-wrap;
+}
+
 .inner-page > .detail-panel {
   max-width: 43rem;
   margin-block-start: 1.5rem;
