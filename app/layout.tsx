@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { hotel } from "@/lib/hotel";
 import { BrandLink } from "./brand-link";
+import { MotionProvider } from "./motion-provider";
 import { SiteNav } from "./site-nav";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "vi_VN",
+    url: hotel.url,
     siteName: hotel.name,
     title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     description:
@@ -47,6 +49,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
+    description:
+      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi 02633 837 837 để đặt trực tiếp.",
+    images: [`${hotel.url}a10-anh-2026-10-08.jpg`],
   },
 };
 
@@ -55,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="vi" className={`${beVietnamPro.variable} ${lora.variable}`}>
       <body>
         <a className="skip-link" href="#noi-dung">Đến nội dung chính</a>
+        <MotionProvider />
         <header className="site-header">
           <div className="site-width header-inner">
             <BrandLink />
@@ -67,11 +74,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="site-width footer-inner">
             <div>
               <p className="footer-name">{hotel.name}</p>
-              <p>{hotel.address}</p>
+              <p className="footer-address">{hotel.address}</p>
+              <p className="footer-home-contact">
+                63A–63B đường Ba Tháng Hai · <a href={hotel.phoneHref}>{hotel.phone}</a>
+              </p>
             </div>
             <div className="footer-links">
               <Link href="/tra-cuu">Tra cứu đặt phòng</Link>
-              <a href={hotel.phoneHref}>{hotel.phone}</a>
+              <a className="footer-phone" href={hotel.phoneHref}>{hotel.phone}</a>
               <a href={hotel.facebook}>Facebook chính thức</a>
               <a href={hotel.maps}>Google Maps</a>
             </div>

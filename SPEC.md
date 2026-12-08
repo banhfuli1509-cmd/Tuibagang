@@ -6,7 +6,7 @@ Website mobile-first cho khách du lịch trong và ngoài nước tìm chỗ �
 
 - Túi Ba Gang Central Hotel, 63A–63B đường Ba Tháng Hai, phường Xuân Hương, Đà Lạt.
 - Hotline **02633 837 837**. Liên kết gọi `tel:02633837837`.
-- Gần chợ Đà Lạt (khoảng 200 m), khu Hòa Bình và Hồ Xuân Hương.
+- Cách chợ Đà Lạt 400 m, khoảng 6 phút đi bộ theo Google Maps. Khách sạn gần khu Hòa Bình và Hồ Xuân Hương.
 - [Facebook chính thức do chủ thương hiệu cung cấp](https://www.facebook.com/tuibagang.central/). Logo lấy từ tệp chủ thương hiệu gửi. Ảnh chụp Instagram là tư liệu tham khảo nhận diện.
 - [Repo Tuibagang](https://github.com/banhfuli1509-cmd/Tuibagang). Tên miền chính thức cấu hình trước khi phát hành.
 
