@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "vi_VN",
+    url: hotel.url,
     siteName: hotel.name,
     title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     description:
@@ -48,6 +49,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
+    description:
+      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi 02633 837 837 để đặt trực tiếp.",
+    images: [`${hotel.url}a10-anh-2026-10-08.jpg`],
   },
 };
 

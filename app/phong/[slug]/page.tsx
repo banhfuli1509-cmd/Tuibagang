@@ -33,6 +33,15 @@ export default async function RoomPage({ params }: RoomPageProps) {
         url: `${hotel.url}phong/${room.slug}/`,
         containedInPlace: { "@id": `${hotel.url}#hotel` },
       }} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Trang chủ", item: hotel.url },
+          { "@type": "ListItem", position: 2, name: "Hạng phòng", item: `${hotel.url}phong/` },
+          { "@type": "ListItem", position: 3, name: room.name, item: `${hotel.url}phong/${room.slug}/` },
+        ],
+      }} />
       <Link className="text-link breadcrumb" href="/phong">← Tất cả hạng phòng</Link>
       <h1>{room.name}</h1>
       <p className="lede">{room.summary}</p>
