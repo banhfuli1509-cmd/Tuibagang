@@ -10,16 +10,18 @@ import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-sans",
   display: "swap",
+  preload: false,
 });
 
 const lora = Lora({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   variable: "--font-serif",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {

@@ -120,6 +120,7 @@ export function HeroSlider() {
                             height={slide.height}
                             sizes="(max-width: 52rem) 100vw, 55vw"
                             loading={slideIndex === 0 ? "eager" : "lazy"}
+                            fetchPriority={slideIndex === 0 ? "high" : "low"}
                             unoptimized
                           />
                         </picture>
@@ -132,6 +133,7 @@ export function HeroSlider() {
                           sizes="(max-width: 52rem) 100vw, 55vw"
                           loading="eager"
                           fetchPriority="high"
+                          decoding="sync"
                           unoptimized
                         />
                       )}

@@ -7,7 +7,6 @@ import { hotel } from "@/lib/hotel";
 import { HeroSlider } from "./hero-slider";
 import { JsonLd } from "./json-ld";
 import { RoomCards } from "./room-cards";
-import { ScrollReveal } from "./scroll-reveal";
 import "./landing-page.css";
 
 export const metadata: Metadata = { alternates: { canonical: hotel.url } };
@@ -24,7 +23,6 @@ const homeQuestions: Partial<Record<string, string>> = {
 export default function HomePage() {
   return (
     <div className="landing-page">
-      <ScrollReveal />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": ["Hotel", "LocalBusiness"],
         "@id": `${hotel.url}#hotel`, name: hotel.name, url: hotel.url,
