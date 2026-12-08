@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { hotel } from "@/lib/hotel";
+import { buildLocaleAlternates } from "@/lib/i18n";
 import { BookingForm } from "./booking-form";
 
 export const metadata: Metadata = {
   title: "Liên hệ và đặt phòng",
   description: "Địa chỉ và hotline đặt phòng trực tiếp của Túi Ba Gang Central Hotel tại trung tâm Đà Lạt.",
-  alternates: { canonical: `${hotel.url}lien-he/` },
+  alternates: buildLocaleAlternates("root", "lien-he"),
 };
 
 export default function ContactPage() {

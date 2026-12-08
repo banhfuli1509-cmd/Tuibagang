@@ -4,7 +4,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { hotel } from "@/lib/hotel";
 import { BrandLink } from "./brand-link";
+import { LangSwitcher } from "./lang-switcher";
 import { MotionProvider } from "./motion-provider";
+import { QuickContactBar } from "./quick-contact-bar";
 import { SiteNav } from "./site-nav";
 import "./globals.css";
 
@@ -68,7 +70,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="site-width header-inner">
             <BrandLink />
             <SiteNav />
-            <a className="button button-header" href={hotel.phoneHref}>Đặt phòng</a>
+            <div className="header-actions">
+              <LangSwitcher />
+              <a className="button button-header" href={hotel.phoneHref}>Đặt phòng</a>
+            </div>
           </div>
         </header>
         <main id="noi-dung" tabIndex={-1}>{children}</main>
@@ -89,6 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
         </footer>
+        <QuickContactBar />
       </body>
     </html>
   );

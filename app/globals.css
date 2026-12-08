@@ -778,8 +778,7 @@ h2 {
 
 @media (prefers-reduced-motion: no-preference) {
   .button {
-    transition: background-color 160ms ease-out, border-color 160ms ease-out;
-    transition-property: background-color, border-color, translate;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out, transform 200ms ease-out;
   }
 
   .button:active {
@@ -792,6 +791,10 @@ h2 {
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: scale(1.02);
+  }
+
   .home-rooms .text-link {
     transition: text-underline-offset 160ms ease-out;
   }
@@ -983,4 +986,205 @@ h2 {
 
 .footer-home-contact {
   display: none;
+}
+
+/* Header actions & Language Switcher */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-self: end;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fffdf9;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.lang-pill {
+  color: var(--soft-ink);
+  padding: 0.15rem 0.25rem;
+}
+
+.lang-pill.is-active {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.lang-sep {
+  color: var(--rule);
+}
+
+/* Mobile Sticky Bottom Bar (ẩn trên >= 48rem / 768px) */
+.quick-contact-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  min-height: 4rem;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  border-block-start: 1px solid rgba(249, 246, 241, 0.16);
+  background: #30251f;
+  color: #f9f6f1;
+}
+
+.quick-contact-action {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 4rem;
+  padding: 0.45rem 0.35rem;
+  color: #f9f6f1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.quick-contact-action + .quick-contact-action {
+  border-inline-start: 1px solid rgba(249, 246, 241, 0.14);
+}
+
+.quick-contact-book {
+  background: #674a39;
+  color: #f9f6f1;
+  font-weight: 700;
+}
+
+@media (max-width: 47.99rem) {
+  body:has(.quick-contact-bar) {
+    padding-block-end: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.quick-contact-bar) .button-header {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .quick-contact-bar {
+    display: none;
+  }
+}
+
+/* Bố cục nâng cấp trang quản trị /quan-tri */
+.admin-workspace {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 1.25rem;
+  align-items: start;
+}
+
+.admin-sidebar {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 0 !important;
+  max-width: none !important;
+}
+
+.admin-toolbar-actions,
+.admin-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-date-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.admin-main {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.admin-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.admin-count {
+  color: var(--soft-ink);
+  font-weight: 600;
+}
+
+.admin-export-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-export-box input[type="month"] {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.35rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.admin-booking-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-booking-card {
+  max-width: none !important;
+  margin-block-start: 0 !important;
+}
+
+.admin-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.admin-internal-note {
+  display: grid;
+  gap: 0.6rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+@media (min-width: 64rem) {
+  .admin-workspace {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .admin-sidebar {
+    position: sticky;
+    inset-block-start: 5.75rem;
+  }
+}
+
+/* Stagger nhẹ cho thẻ phòng khi cuộn vào vùng nhìn thấy */
+@media (prefers-reduced-motion: no-preference) {
+  .room-card.is-stagger-reveal {
+    transition: opacity 280ms ease-out, transform 280ms ease-out, border-color 160ms ease-out;
+  }
 }

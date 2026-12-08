@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import type { Locale } from "@/lib/i18n";
 
 const basePath = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? "";
 
@@ -31,7 +32,8 @@ const SLIDES = [
   },
 ] as const;
 
-export function HeroSlider() {
+export function HeroSlider({ locale = "vi" }: { locale?: Locale }) {
+  const isEn = locale === "en";
   const [index, setIndex] = useState(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const activeSlide = SLIDES[index];
@@ -81,7 +83,7 @@ export function HeroSlider() {
       className="hero-art"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Hình ảnh Túi Ba Gang Central Hotel"
+      aria-label={isEn ? "Tui Ba Gang Central Hotel photos" : "Hình ảnh Túi Ba Gang Central Hotel"}
       onKeyDown={handleKeyDown}
     >
       <figure className="hero-slider-figure">
@@ -89,7 +91,7 @@ export function HeroSlider() {
           <div
             className="hero-slider-viewport"
             tabIndex={0}
-            aria-label="Khung ảnh nổi bật, dùng phím mũi tên trái hoặc phải để chuyển ảnh"
+            aria-label={isEn ? "Featured photo frame, use left or right arrow keys to switch" : "Khung ảnh nổi bật, dùng phím mũi tên trái hoặc phải để chuyển ảnh"}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -150,7 +152,7 @@ export function HeroSlider() {
                 type="button"
                 className="hero-slider-btn"
                 onClick={() => goTo(index - 1)}
-                aria-label="Ảnh trước"
+                aria-label={isEn ? "Previous photo" : "Ảnh trước"}
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -160,7 +162,7 @@ export function HeroSlider() {
                 type="button"
                 className="hero-slider-btn"
                 onClick={() => goTo(index + 1)}
-                aria-label="Ảnh tiếp theo"
+                aria-label={isEn ? "Next photo" : "Ảnh tiếp theo"}
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -179,7 +181,11 @@ export function HeroSlider() {
             href={activeSlide.sourceHref}
             aria-label={`${activeSlide.caption} — ${activeSlide.sourceLabel}`}
           >
-            {activeSlide.caption}{index === 1 && ` · ${activeSlide.sourceLabel}`}
+            {isEn
+              ? index === 0
+                ? "Reception desk at Tui Ba Gang Central Hotel"
+                : "Xuan Huong Lake, Da Lat · Photo by Diane Selwyn"
+              : `${activeSlide.caption}${index === 1 ? ` · ${activeSlide.sourceLabel}` : ""}`}
           </a>
         </figcaption>
       </figure>

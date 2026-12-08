@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { hotel } from "@/lib/hotel";
+import { buildLocaleAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Vị trí & Đà Lạt",
   description: "Khách sạn trung tâm Đà Lạt trên đường 3 Tháng 2, cách chợ Đà Lạt 400 m, khoảng 6 phút đi bộ theo Google Maps.",
-  alternates: { canonical: `${hotel.url}vi-tri/` },
+  alternates: buildLocaleAlternates("root", "vi-tri"),
 };
 
 export default function LocationPage() {

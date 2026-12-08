@@ -4,12 +4,13 @@ import Link from "next/link";
 import { faqItems } from "@/lib/faq";
 import { galleryItems } from "@/lib/gallery";
 import { hotel } from "@/lib/hotel";
+import { buildLocaleAlternates } from "@/lib/i18n";
 import { HeroSlider } from "./hero-slider";
 import { JsonLd } from "./json-ld";
 import { RoomCards } from "./room-cards";
 import "./landing-page.css";
 
-export const metadata: Metadata = { alternates: { canonical: hotel.url } };
+export const metadata: Metadata = { alternates: buildLocaleAlternates("root", "") };
 
 const homeGallery = (["ho-xuan-huong", "chi-tiet-phong"] as const).flatMap((id) =>
   galleryItems.filter((item) => item.id === id),

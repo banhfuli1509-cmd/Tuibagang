@@ -15,7 +15,7 @@ body:has(.landing-page) :is(.header-inner, .footer-inner) {
 }
 
 body:has(.landing-page) .header-inner {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   padding-block: 0.875rem;
 }
 

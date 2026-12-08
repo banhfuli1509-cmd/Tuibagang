@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hotel } from "@/lib/hotel";
+import { buildLocaleAlternates } from "@/lib/i18n";
 import { findRoom, rooms } from "@/lib/rooms";
 import { JsonLd } from "@/app/json-ld";
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: RoomPageProps): Promise<Metad
   return room ? {
     title: room.name,
     description: room.summary,
-    alternates: { canonical: `${hotel.url}phong/${room.slug}/` },
+    alternates: buildLocaleAlternates("root", `phong/${room.slug}`),
   } : {};
 }
 

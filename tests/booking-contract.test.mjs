@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import {
   addBookingDays,
   bookingTransitions,
+  buildBookingsCsv,
+  buildConfirmationMessage,
   displayBookingDate,
+  filterAdminBookings,
   isAdminBooking,
   isBookingReceipt,
   validateBookingInput,
@@ -110,7 +113,59 @@ test("isBookingReceipt validates external API payload shape", () => {
     note: null,
   };
   assert.equal(isAdminBooking(validAdmin), true);
+  assert.equal(isAdminBooking({ ...validAdmin, internal_notes: "Khách tới tối" }), true);
+  assert.equal(isAdminBooking({ ...validAdmin, internal_notes: null }), true);
+  assert.equal(isAdminBooking({ ...validAdmin, internal_notes: 123 }), false);
   assert.equal(isAdminBooking({ ...validAdmin, id: "" }), false);
+});
+
+test("filterAdminBookings, buildConfirmationMessage, and buildBookingsCsv handle admin operations", () => {
+  const rows = [
+    {
+      id: "1",
+      booking_code: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      room_slug: "phong-doi",
+      check_in: "2026-12-10",
+      check_out: "2026-12-12",
+      guests: 2,
+      status: "pending",
+      full_name: "Trần Minh",
+      contact: "0912345678",
+      note: "Cần phòng yên tĩnh",
+      internal_notes: "Ưu tiên tầng 2",
+    },
+    {
+      id: "2",
+      booking_code: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      room_slug: "phong-gia-dinh",
+      check_in: "2026-12-20",
+      check_out: "2026-12-22",
+      guests: 4,
+      status: "confirmed",
+      full_name: "=SUM(A1)",
+      contact: "0988777666",
+      note: null,
+      internal_notes: "Đã gọi \"xác nhận\", đặt cọc",
+    },
+  ];
+
+  assert.equal(filterAdminBookings(rows, { query: "0912" }).length, 1);
+  assert.equal(filterAdminBookings(rows, { query: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }).length, 1);
+  assert.equal(filterAdminBookings(rows, { checkInFrom: "2026-12-15", checkInTo: "2026-12-25" }).length, 1);
+
+  const sms = buildConfirmationMessage(rows[0], "Phòng đôi", {
+    name: "Túi Ba Gang Central Hotel",
+    address: "63A–63B đường Ba Tháng Hai",
+    phone: "02633 837 837",
+  });
+  assert.match(sms, /Trần Minh/);
+  assert.match(sms, /10\/12\/2026/);
+  assert.match(sms, /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/);
+
+  const csv = buildBookingsCsv(rows, slug => (slug === "phong-doi" ? "Phòng đôi" : "Deluxe Family Room"));
+  assert.equal(csv.startsWith("\uFEFF"), true);
+  assert.match(csv, /"'=SUM\(A1\)"/);
+  assert.match(csv, /"Đã gọi ""xác nhận"", đặt cọc"/);
 });
 
 test("bookingTransitions and HTTP error mapping match contract", () => {

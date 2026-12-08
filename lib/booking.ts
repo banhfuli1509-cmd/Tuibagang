@@ -31,6 +31,7 @@ export type AdminBooking = BookingReceipt & {
   full_name: string;
   contact: string;
   note: string | null;
+  internal_notes?: string | null;
 };
 
 export type ValidationResult<T> =
@@ -174,6 +175,94 @@ export function isAdminBooking(value: unknown): value is AdminBooking {
     v.id.length > 0 &&
     typeof v.full_name === "string" &&
     typeof v.contact === "string" &&
-    (v.note === null || typeof v.note === "string")
+    (v.note === null || typeof v.note === "string") &&
+    (v.internal_notes === undefined || v.internal_notes === null || typeof v.internal_notes === "string")
   );
+}
+
+export type AdminBookingFilters = {
+  query?: string;
+  checkInFrom?: string;
+  checkInTo?: string;
+};
+
+/** Lọc danh sách đơn đặt phòng theo từ khóa (tên, liên hệ, mã 32 ký tự) và khoảng ngày check-in. */
+export function filterAdminBookings(
+  rows: readonly AdminBooking[],
+  filters: AdminBookingFilters,
+): AdminBooking[] {
+  const q = filters.query?.trim().toLowerCase() ?? "";
+  const from = filters.checkInFrom?.trim() ?? "";
+  const to = filters.checkInTo?.trim() ?? "";
+
+  return rows.filter((row) => {
+    if (from && row.check_in < from) return false;
+    if (to && row.check_in > to) return false;
+    if (!q) return true;
+
+    return (
+      row.full_name.toLowerCase().includes(q) ||
+      row.contact.toLowerCase().includes(q) ||
+      row.booking_code.toLowerCase().includes(q)
+    );
+  });
+}
+
+/** Tạo mẫu tin nhắn xác nhận gửi lại khách qua Zalo/SMS từ thông tin đơn đặt phòng. */
+export function buildConfirmationMessage(
+  booking: AdminBooking,
+  roomName: string,
+  hotelInfo: { name: string; address: string; phone: string },
+): string {
+  return [
+    `[${hotelInfo.name}] Xác nhận yêu cầu đặt phòng`,
+    `Khách hàng: ${booking.full_name}`,
+    `Hạng phòng: ${roomName}`,
+    `Nhận phòng: ${displayBookingDate(booking.check_in)} | Trả phòng: ${displayBookingDate(booking.check_out)}`,
+    `Số khách: ${booking.guests}`,
+    `Mã tra cứu: ${booking.booking_code}`,
+    `Địa chỉ: ${hotelInfo.address}`,
+    `Hotline hỗ trợ: ${hotelInfo.phone}`,
+  ].join("\n");
+}
+
+function escapeCsvCell(raw: string | number | null | undefined): string {
+  const str = raw === null || raw === undefined ? "" : String(raw);
+  // Ngăn Excel/Sheets thực thi công thức khi giá trị bắt đầu bằng ký tự đặc biệt.
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+/** Xuất danh sách đơn đặt phòng sang chuỗi CSV chuẩn UTF-8 BOM để mở đúng tiếng Việt trên Excel. */
+export function buildBookingsCsv(
+  rows: readonly AdminBooking[],
+  getRoomName: (slug: string) => string,
+): string {
+  const header = [
+    "Mã tra cứu",
+    "Khách hàng",
+    "Liên hệ",
+    "Hạng phòng",
+    "Nhận phòng",
+    "Trả phòng",
+    "Số khách",
+    "Trạng thái",
+    "Ghi chú khách",
+    "Ghi chú nội bộ",
+  ];
+
+  const lines = rows.map((row) => [
+    row.booking_code,
+    row.full_name,
+    row.contact,
+    getRoomName(row.room_slug),
+    row.check_in,
+    row.check_out,
+    row.guests,
+    bookingStatuses[row.status],
+    row.note ?? "",
+    row.internal_notes ?? "",
+  ].map(escapeCsvCell).join(","));
+
+  return `\uFEFF${[header.map(escapeCsvCell).join(","), ...lines].join("\r\n")}`;
 }
