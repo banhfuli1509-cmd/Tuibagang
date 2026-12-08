@@ -84,8 +84,8 @@ a:focus-visible {
   margin-block-start: 0.2rem;
   color: var(--soft-ink);
   font-family: var(--sans);
-  font-size: 0.63rem;
-  letter-spacing: 0.17em;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
