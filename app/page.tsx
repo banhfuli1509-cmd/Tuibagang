@@ -28,6 +28,14 @@ export default function HomePage() {
         "@context": "https://schema.org", "@type": ["Hotel", "LocalBusiness"],
         "@id": `${hotel.url}#hotel`, name: hotel.name, url: hotel.url,
         telephone: hotel.phone, hasMap: hotel.maps, sameAs: [hotel.facebook],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: "+84-395-561-561",
+            contactType: "reservations",
+            availableLanguage: ["Vietnamese", "English"],
+          },
+        ],
         image: [`${hotel.url}a10-anh-2026-10-08.jpg`, `${hotel.url}ho-xuan-huong.webp`],
         address: {
           "@type": "PostalAddress", streetAddress: "63A–63B đường Ba Tháng Hai",
@@ -51,7 +59,7 @@ export default function HomePage() {
         <ul className="site-width" data-scroll-reveal>
           <li><strong>400 m đến chợ Đà Lạt</strong><span>Khoảng 6 phút đi bộ theo Google Maps</span></li>
           <li><strong>Ở trung tâm Đà Lạt</strong><span>Gần khu Hòa Bình và Hồ Xuân Hương</span></li>
-          <li><strong>Đặt trực tiếp với lễ tân</strong><a href={hotel.phoneHref}>{hotel.phone}</a></li>
+          <li><strong>Đặt trực tiếp &amp; booking</strong><span><a href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a> · <a href={hotel.phoneHref}>Lễ tân: {hotel.phone}</a></span></li>
         </ul>
       </section>
 
@@ -122,7 +130,10 @@ export default function HomePage() {
             <h2>Đặt phòng trực tiếp</h2>
             <p>Gọi lễ tân để hỏi phòng trống và giá theo ngày.</p>
           </div>
-          <a className="button" href={hotel.phoneHref}>Gọi {hotel.phone}</a>
+          <div className="actions">
+            <a className="button" href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a>
+            <a className="text-link" href={hotel.phoneHref}>Lễ tân: {hotel.phone}</a>
+          </div>
         </div>
       </section>
     </div>

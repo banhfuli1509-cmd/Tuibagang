@@ -44,7 +44,10 @@ export default async function LocalizedContactPage({
           <h2>{hotel.name}</h2>
           <address>{hotel.address}</address>
           <div className="actions">
-            <a className="button" href={hotel.phoneHref}>
+            <a className="button" href={hotel.bookingPhoneHref}>
+              Booking: {hotel.bookingPhone}
+            </a>
+            <a className="text-link" href={hotel.phoneHref}>
               {dict.contactPage.callCta}
             </a>
             <a className="text-link" href={hotel.facebook}>

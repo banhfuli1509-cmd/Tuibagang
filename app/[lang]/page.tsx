@@ -63,6 +63,14 @@ export default async function LocalizedHomePage({
           telephone: hotel.phone,
           hasMap: hotel.maps,
           sameAs: [hotel.facebook],
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              telephone: "+84-395-561-561",
+              contactType: "reservations",
+              availableLanguage: ["Vietnamese", "English"],
+            },
+          ],
           image: [`${hotel.url}a10-anh-2026-10-08.jpg`, `${hotel.url}ho-xuan-huong.webp`],
           address: {
             "@type": "PostalAddress",
@@ -97,7 +105,14 @@ export default async function LocalizedHomePage({
           {dict.home.facts.map((fact) => (
             <li key={fact.title}>
               <strong>{fact.title}</strong>
-              {fact.isPhone ? <a href={hotel.phoneHref}>{fact.detail}</a> : <span>{fact.detail}</span>}
+              {fact.isPhone ? (
+                <span>
+                  <a href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a> ·{" "}
+                  <a href={hotel.phoneHref}>{hotel.phone}</a>
+                </span>
+              ) : (
+                <span>{fact.detail}</span>
+              )}
             </li>
           ))}
         </ul>
@@ -186,9 +201,14 @@ export default async function LocalizedHomePage({
             <h2>{dict.home.bookingTitle}</h2>
             <p>{dict.home.bookingLead}</p>
           </div>
-          <a className="button" href={hotel.phoneHref}>
-            {dict.home.bookingCallLabel}
-          </a>
+          <div className="actions">
+            <a className="button" href={hotel.bookingPhoneHref}>
+              Booking: {hotel.bookingPhone}
+            </a>
+            <a className="text-link" href={hotel.phoneHref}>
+              {dict.home.bookingCallLabel}
+            </a>
+          </div>
         </div>
       </section>
     </div>

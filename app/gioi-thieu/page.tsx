@@ -20,6 +20,10 @@ export default function AboutPage() {
           <p>{hotel.address}</p>
           <dl>
             <div>
+              <dt>Liên hệ booking</dt>
+              <dd><a href={hotel.bookingPhoneHref}>{hotel.bookingPhone}</a></dd>
+            </div>
+            <div>
               <dt>Hotline lễ tân</dt>
               <dd><a href={hotel.phoneHref}>{hotel.phone}</a></dd>
             </div>

@@ -30,7 +30,7 @@ export const galleryItems: readonly GalleryItem[] = [
     height: 480,
     caption: "Không gian Phòng đôi",
     sourceLabel: "Facebook chính thức",
-    sourceHref: "https://www.facebook.com/tuibagang.central/",
+    sourceHref: "https://www.facebook.com/TuiBaGangDaLatt/",
   },
   {
     id: "deluxe-family",
@@ -40,7 +40,7 @@ export const galleryItems: readonly GalleryItem[] = [
     height: 480,
     caption: "Không gian Deluxe Family Room",
     sourceLabel: "Facebook chính thức",
-    sourceHref: "https://www.facebook.com/tuibagang.central/",
+    sourceHref: "https://www.facebook.com/TuiBaGangDaLatt/",
   },
   {
     id: "chi-tiet-phong",
@@ -50,7 +50,7 @@ export const galleryItems: readonly GalleryItem[] = [
     height: 480,
     caption: "Chi tiết cửa kính và mảng tường gạch",
     sourceLabel: "Facebook chính thức",
-    sourceHref: "https://www.facebook.com/tuibagang.central/",
+    sourceHref: "https://www.facebook.com/TuiBaGangDaLatt/",
   },
   {
     id: "ho-xuan-huong",

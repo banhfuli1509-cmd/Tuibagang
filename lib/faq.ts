@@ -15,7 +15,7 @@ export const faqItems: readonly FaqItem[] = [
   {
     id: "dat-phong-va-gia",
     question: "Làm sao để hỏi giá phòng theo ngày và đặt phòng?",
-    answer: `Bạn có thể gọi trực tiếp lễ tân qua hotline ${hotel.phone} hoặc gửi yêu cầu đặt phòng trực tuyến (ngày nhận phòng bắt đầu từ ngày mai) tại trang Liên hệ để lễ tân xác nhận tình trạng phòng và giá theo ngày.`,
+    answer: `Bạn có thể gọi trực tiếp hotline lễ tân ${hotel.phone}, liên hệ booking ${hotel.bookingPhone}, hoặc gửi yêu cầu đặt phòng trực tuyến (ngày nhận phòng bắt đầu từ ngày mai) tại trang Liên hệ để được xác nhận tình trạng phòng và giá theo ngày.`,
   },
   {
     id: "tra-cuu-yeu-cau",

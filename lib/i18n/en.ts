@@ -20,7 +20,7 @@ export const enDictionary: Dictionary = {
   home: {
     metaTitle: "Tui Ba Gang Central Hotel | Central Da Lat Hotel Near Market",
     metaDescription:
-      "Tui Ba Gang Central Hotel at 63A–63B Ba Thang Hai, central Da Lat, 400 m (~6-minute walk) from Da Lat Market. Call +84 2633 837 837 for direct booking.",
+      "Tui Ba Gang Central Hotel at 63A–63B Ba Thang Hai, central Da Lat, 400 m (~6-minute walk) from Da Lat Market. Call reception 02633 837 837 or booking 0395 561 561.",
     eyebrow: "Ba Thang Hai Street · Da Lat",
     lede: "Central Da Lat hotel, about a 6-minute walk from Da Lat Market.",
     callCta: "Call for availability",
@@ -29,7 +29,7 @@ export const enDictionary: Dictionary = {
     facts: [
       { title: "400 m to Da Lat Market", detail: "About a 6-minute walk on Google Maps" },
       { title: "In central Da Lat", detail: "Close to Hoa Binh Square and Xuan Huong Lake" },
-      { title: "Book direct with reception", detail: hotel.phone, isPhone: true },
+      { title: "Direct & booking contact", detail: `${hotel.phone} · Booking ${hotel.bookingPhone}`, isPhone: true },
     ],
     roomsTitle: "Room Types",
     roomsLead: "Choose a room category, then ask our front desk for live availability and daily rates.",
@@ -55,7 +55,7 @@ export const enDictionary: Dictionary = {
       {
         id: "dat-phong-va-gia",
         question: "How can I check daily room rates and book directly?",
-        answer: `Call reception directly at ${hotel.phone} or submit a booking request online (check-in starting tomorrow) on our Contact page to confirm room availability and daily rates.`,
+        answer: `Call reception at ${hotel.phone}, booking contact ${hotel.bookingPhone}, or submit an online booking request (check-in starting tomorrow) on our Contact page to confirm room availability and daily rates.`,
         actionHref: "/en/lien-he#yeu-cau-dat-phong",
         actionLabel: "Send booking request",
       },
@@ -101,10 +101,10 @@ export const enDictionary: Dictionary = {
   },
   contactPage: {
     metaTitle: "Contact & Booking",
-    metaDescription: "Address and direct booking hotline for Tui Ba Gang Central Hotel in central Da Lat.",
+    metaDescription: "Address, reception hotline 02633 837 837, and booking line 0395 561 561 for Tui Ba Gang Central Hotel in central Da Lat.",
     eyebrow: "Direct booking",
     title: "Contact the Hotel",
-    callCta: `Call ${hotel.phone}`,
+    callCta: `Reception ${hotel.phone}`,
     facebookCta: "Official Facebook",
     formTitle: "Booking Request",
     formLead: "Submit your planned stay details or call reception directly for availability and daily rates.",

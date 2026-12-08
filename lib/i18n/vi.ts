@@ -20,7 +20,7 @@ export const viDictionary: Dictionary = {
   home: {
     metaTitle: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     metaDescription:
-      "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi 02633 837 837 để hỏi phòng trống và đặt trực tiếp.",
+      "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi lễ tân 02633 837 837 hoặc booking 0395 561 561 để đặt trực tiếp.",
     eyebrow: "Đường Ba Tháng Hai · Đà Lạt",
     lede: "Khách sạn trung tâm Đà Lạt, cách chợ khoảng 6 phút đi bộ.",
     callCta: "Gọi hỏi phòng trống",
@@ -29,7 +29,7 @@ export const viDictionary: Dictionary = {
     facts: [
       { title: "400 m đến chợ Đà Lạt", detail: "Khoảng 6 phút đi bộ theo Google Maps" },
       { title: "Ở trung tâm Đà Lạt", detail: "Gần khu Hòa Bình và Hồ Xuân Hương" },
-      { title: "Đặt trực tiếp với lễ tân", detail: hotel.phone, isPhone: true },
+      { title: "Đặt trực tiếp & booking", detail: `${hotel.phone} · Booking ${hotel.bookingPhone}`, isPhone: true },
     ],
     roomsTitle: "Hạng phòng",
     roomsLead: "Chọn hạng phòng, sau đó hỏi lễ tân về tình trạng phòng và giá theo ngày.",
@@ -55,7 +55,7 @@ export const viDictionary: Dictionary = {
       {
         id: "dat-phong-va-gia",
         question: "Làm sao để hỏi giá phòng và đặt trực tiếp?",
-        answer: `Bạn có thể gọi trực tiếp lễ tân qua hotline ${hotel.phone} hoặc gửi yêu cầu đặt phòng trực tuyến (ngày nhận phòng bắt đầu từ ngày mai) tại trang Liên hệ để lễ tân xác nhận tình trạng phòng và giá theo ngày.`,
+        answer: `Bạn có thể gọi trực tiếp hotline lễ tân ${hotel.phone}, liên hệ booking ${hotel.bookingPhone}, hoặc gửi yêu cầu đặt phòng trực tuyến (ngày nhận phòng bắt đầu từ ngày mai) tại trang Liên hệ để được xác nhận tình trạng phòng và giá theo ngày.`,
         actionHref: "/lien-he#yeu-cau-dat-phong",
         actionLabel: "Gửi yêu cầu đặt phòng",
       },
@@ -101,10 +101,10 @@ export const viDictionary: Dictionary = {
   },
   contactPage: {
     metaTitle: "Liên hệ và đặt phòng",
-    metaDescription: "Địa chỉ và hotline đặt phòng trực tiếp của Túi Ba Gang Central Hotel tại trung tâm Đà Lạt.",
+    metaDescription: "Địa chỉ, hotline lễ tân 02633 837 837 và số booking 0395 561 561 của Túi Ba Gang Central Hotel tại trung tâm Đà Lạt.",
     eyebrow: "Đặt phòng trực tiếp",
     title: "Liên hệ khách sạn",
-    callCta: `Gọi ${hotel.phone}`,
+    callCta: `Gọi lễ tân ${hotel.phone}`,
     facebookCta: "Facebook chính thức",
     formTitle: "Yêu cầu đặt phòng",
     formLead: "Điền thông tin lưu trú dự kiến hoặc gọi trực tiếp lễ tân để hỏi phòng trống và giá theo ngày.",

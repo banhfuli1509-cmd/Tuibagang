@@ -12,10 +12,12 @@ export const hotel = {
   address: "63A–63B đường Ba Tháng Hai, Phường Xuân Hương, Đà Lạt",
   phone: "02633 837 837",
   phoneHref: "tel:02633837837",
-  facebook: "https://www.facebook.com/tuibagang.central/",
+  bookingPhone: "0395 561 561",
+  bookingPhoneHref: "tel:0395561561",
+  facebook: "https://www.facebook.com/TuiBaGangDaLatt/",
   zaloUrl,
-  // Ưu tiên Zalo OA khi đã cấu hình, mặc định dẫn về Facebook chính thức đã xác minh.
-  quickMessageHref: zaloUrl || "https://www.facebook.com/tuibagang.central/",
+  // Ưu tiên Zalo OA khi đã cấu hình, mặc định dẫn về fanpage Facebook chính thức.
+  quickMessageHref: zaloUrl || "https://www.facebook.com/TuiBaGangDaLatt/",
   url: `https://banhfuli1509-cmd.github.io${normalizedBasePath}`,
   maps: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
   walkingRouteMarket: `https://www.google.com/maps/dir/?api=1&origin=${mapQuery}&destination=${marketQuery}&travelmode=walking`,
