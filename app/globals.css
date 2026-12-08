@@ -976,3 +976,11 @@ h2 {
     gap: clamp(2.25rem, 5vw, 5rem);
   }
 }
+
+.room-card-copy {
+  display: contents;
+}
+
+.footer-home-contact {
+  display: none;
+}
