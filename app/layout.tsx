@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Túi Ba Gang",
   },
   description:
-    "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi lễ tân 02633 837 837 hoặc booking 0395 561 561 để đặt trực tiếp.",
+    "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi 0395561561 để hỏi phòng trống và đặt trực tiếp.",
   openGraph: {
     type: "website",
     locale: "vi_VN",
@@ -41,12 +41,12 @@ export const metadata: Metadata = {
     siteName: hotel.name,
     title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     description:
-      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi lễ tân 02633 837 837 hoặc booking 0395 561 561 để đặt trực tiếp.",
+      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi 0395561561 để đặt trực tiếp.",
     images: [
       {
-        url: `${hotel.url}a10-anh-2026-10-08.jpg`,
-        width: 640,
-        height: 427,
+        url: `${hotel.url}tuibagang-cover.png`,
+        width: 1200,
+        height: 800,
         alt: hotel.name,
       },
     ],
@@ -55,8 +55,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     description:
-      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi lễ tân 02633 837 837 hoặc booking 0395 561 561 để đặt trực tiếp.",
-    images: [`${hotel.url}a10-anh-2026-10-08.jpg`],
+      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi 0395561561 để đặt trực tiếp.",
+    images: [`${hotel.url}tuibagang-cover.png`],
   },
 };
 
@@ -83,15 +83,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <p className="footer-name">{hotel.name}</p>
               <p className="footer-address">{hotel.address}</p>
               <p className="footer-home-contact">
-                63A–63B đường Ba Tháng Hai · <a href={hotel.phoneHref}>{hotel.phone}</a> · Booking:{" "}
-                <a href={hotel.bookingPhoneHref}>{hotel.bookingPhone}</a>
+                63A–63B đường Ba Tháng Hai · Hotline: <a href={hotel.phoneHref}>{hotel.phone}</a>
               </p>
             </div>
             <div className="footer-links">
               <Link href="/tra-cuu">Tra cứu đặt phòng</Link>
+              <a href={hotel.facebook}>Fanpage hỗ trợ 24/7</a>
               <a className="footer-phone" href={hotel.phoneHref}>{hotel.phone}</a>
-              <a href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a>
-              <a href={hotel.facebook}>Facebook chính thức</a>
               <a href={hotel.maps}>Google Maps</a>
             </div>
           </div>

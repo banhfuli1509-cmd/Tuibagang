@@ -20,16 +20,12 @@ export default function AboutPage() {
           <p>{hotel.address}</p>
           <dl>
             <div>
-              <dt>Liên hệ booking</dt>
-              <dd><a href={hotel.bookingPhoneHref}>{hotel.bookingPhone}</a></dd>
-            </div>
-            <div>
-              <dt>Hotline lễ tân</dt>
+              <dt>Hotline đặt phòng</dt>
               <dd><a href={hotel.phoneHref}>{hotel.phone}</a></dd>
             </div>
             <div>
               <dt>Kênh chính thức</dt>
-              <dd><a href={hotel.facebook}>Facebook Túi Ba Gang</a></dd>
+              <dd><a href={hotel.facebook}>Fanpage hỗ trợ khách hàng 24/7</a></dd>
             </div>
           </dl>
           <div className="actions">
@@ -38,7 +34,7 @@ export default function AboutPage() {
         </div>
         <div className="detail-panel">
           <h2>Lưu trú &amp; hình ảnh</h2>
-          <p>Khách sạn cung cấp lựa chọn Phòng đôi và Deluxe Family Room, phù hợp cho khách đi cặp đôi, gia đình hoặc nhóm nhỏ.</p>
+          <p>Khách sạn có các hạng phòng Deluxe, Deluxe Triple và Family Room, phù hợp cho cặp đôi, gia đình và nhóm nhỏ.</p>
           <div className="actions">
             <Link className="text-link" href="/phong">Xem hạng phòng</Link>
             <Link className="text-link" href="/thu-vien">Xem thư viện ảnh</Link>

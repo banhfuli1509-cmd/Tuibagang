@@ -10,9 +10,11 @@ import { JsonLd } from "./json-ld";
 import { RoomCards } from "./room-cards";
 import "./landing-page.css";
 
+const basePath = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? "";
+
 export const metadata: Metadata = { alternates: buildLocaleAlternates("root", "") };
 
-const homeGallery = (["ho-xuan-huong", "chi-tiet-phong"] as const).flatMap((id) =>
+const homeGallery = (["deluxe", "deluxe-triple", "family-room"] as const).flatMap((id) =>
   galleryItems.filter((item) => item.id === id),
 );
 
@@ -36,7 +38,7 @@ export default function HomePage() {
             availableLanguage: ["Vietnamese", "English"],
           },
         ],
-        image: [`${hotel.url}a10-anh-2026-10-08.jpg`, `${hotel.url}ho-xuan-huong.webp`],
+        image: [`${hotel.url}tuibagang-cover.png`, `${hotel.url}khach-san-01.png`],
         address: {
           "@type": "PostalAddress", streetAddress: "63A–63B đường Ba Tháng Hai",
           addressLocality: "Phường Xuân Hương, Đà Lạt", addressRegion: "Lâm Đồng", addressCountry: "VN",
@@ -59,10 +61,25 @@ export default function HomePage() {
         <ul className="site-width" data-scroll-reveal>
           <li><strong>400 m đến chợ Đà Lạt</strong><span>Khoảng 6 phút đi bộ theo Google Maps</span></li>
           <li><strong>Ở trung tâm Đà Lạt</strong><span>Gần khu Hòa Bình và Hồ Xuân Hương</span></li>
-          <li><strong>Đặt trực tiếp &amp; booking</strong><span><a href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a> · <a href={hotel.phoneHref}>Lễ tân: {hotel.phone}</a></span></li>
+          <li><strong>Hotline đặt phòng</strong><span><a href={hotel.phoneHref}>{hotel.phone}</a></span></li>
         </ul>
       </section>
-
+      <section className="site-width home-section hotel-lobby-section" data-scroll-reveal>
+        <div className="hotel-lobby-heading">
+          <p className="eyebrow">Không gian khách sạn</p>
+          <h2>Khách sạn và sảnh chờ</h2>
+        </div>
+        <div className="hotel-lobby-grid">
+          <figure>
+            <div className="hotel-lobby-frame"><Image src={`${basePath}/khach-san-01.png`} alt="Tổng thể khách sạn Túi Ba Gang Central Hotel" width={1200} height={900} unoptimized /></div>
+            <figcaption>Ảnh khách sạn · Ngoại cảnh và mặt tiền</figcaption>
+          </figure>
+          <figure>
+            <div className="hotel-lobby-frame"><Image src={`${basePath}/sanh-01.png`} alt="Sảnh và khu lễ tân Túi Ba Gang Central Hotel" width={1200} height={900} unoptimized /></div>
+            <figcaption>Ảnh sảnh · Khu lễ tân và không gian chờ</figcaption>
+          </figure>
+        </div>
+      </section>
       <section className="site-width home-section home-rooms" id="hang-phong" data-scroll-reveal>
         <h2>Hạng phòng</h2>
         <p>Chọn hạng phòng, sau đó hỏi lễ tân về tình trạng phòng và giá theo ngày.</p>
@@ -95,11 +112,7 @@ export default function HomePage() {
                   <Image src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" unoptimized />
                 </div>
                 <figcaption>
-                  {item.id === "ho-xuan-huong" ? (
-                    <>Hồ Xuân Hương, Đà Lạt · <a href={item.sourceHref}>{item.sourceLabel}</a></>
-                  ) : (
-                    <a href={item.sourceHref} aria-label={`Góc phòng tại Túi Ba Gang — ${item.sourceLabel}`}>Góc phòng tại Túi Ba Gang</a>
-                  )}
+                  {item.caption} · <a href={item.sourceHref}>{item.sourceLabel}</a>
                 </figcaption>
               </figure>
             </li>
@@ -131,8 +144,7 @@ export default function HomePage() {
             <p>Gọi lễ tân để hỏi phòng trống và giá theo ngày.</p>
           </div>
           <div className="actions">
-            <a className="button" href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a>
-            <a className="text-link" href={hotel.phoneHref}>Lễ tân: {hotel.phone}</a>
+            <a className="button" href={hotel.phoneHref}>Gọi hotline {hotel.phone}</a>
           </div>
         </div>
       </section>

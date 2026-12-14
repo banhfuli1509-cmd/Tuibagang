@@ -23,7 +23,7 @@ flowchart LR
 
     subgraph Fallback["Kênh dự phòng (khi không có Supabase)"]
         CustomEp["NEXT_PUBLIC_BOOKING_ENDPOINT\n(Webhook / Email API)"]
-        Manual["Chế độ thủ công\nSao chép tóm tắt + Gọi 02633 837 837"]
+        Manual["Chế độ thủ công\nSao chép tóm tắt + Gọi 0395 561 561"]
     end
 
     subgraph Supabase["Supabase Backend"]

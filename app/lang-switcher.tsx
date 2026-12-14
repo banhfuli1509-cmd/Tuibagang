@@ -6,8 +6,9 @@ import { usePathname } from "next/navigation";
 const BILINGUAL_PATHS = new Set([
   "/",
   "/phong",
-  "/phong/phong-doi",
-  "/phong/phong-gia-dinh",
+  "/phong/deluxe",
+  "/phong/deluxe-triple",
+  "/phong/family-room",
   "/vi-tri",
   "/lien-he",
 ]);

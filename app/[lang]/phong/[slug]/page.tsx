@@ -92,6 +92,14 @@ export default async function LocalizedRoomPage({ params }: LocalizedRoomProps) 
         <h2>{dict.roomsPage.detailHeading}</h2>
         <dl>
           <div>
+            <dt>{lang === "en" ? "Room view" : "Hướng phòng"}</dt>
+            <dd>{room.viewLabel}</dd>
+          </div>
+          <div>
+            <dt>{lang === "en" ? "Area" : "Diện tích"}</dt>
+            <dd>{room.areaLabel}</dd>
+          </div>
+          <div>
             <dt>{dict.roomsPage.capacityLabel}</dt>
             <dd>{localized.capacityLabel}</dd>
           </div>

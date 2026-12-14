@@ -357,7 +357,7 @@ export function BookingForm() {
         <div className="notice" role="status">
           <p>
             Biểu mẫu chưa kết nối máy chủ gửi email lễ tân trên bản tĩnh. Bạn có
-            thể sao chép nội dung bên dưới để gửi qua Facebook chính thức hoặc gọi{" "}
+            thể sao chép nội dung bên dưới để gửi qua Fanpage hỗ trợ 24/7 hoặc gọi{" "}
             <a className="text-link" href={hotel.phoneHref}>
               {hotel.phone}
             </a>
@@ -373,7 +373,7 @@ export function BookingForm() {
               {status.copied ? "Đã sao chép nội dung" : "Sao chép nội dung yêu cầu"}
             </button>
             <a className="text-link" href={hotel.facebook}>
-              Nhắn qua Facebook chính thức
+              Nhắn Fanpage hỗ trợ 24/7
             </a>
           </div>
         </div>

@@ -10,6 +10,8 @@ import { hotel } from "@/lib/hotel";
 import { buildLocaleAlternates, getDictionary, isLocale, locales } from "@/lib/i18n";
 import "@/app/landing-page.css";
 
+const basePath = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? "";
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -37,7 +39,7 @@ export async function generateMetadata({
   };
 }
 
-const homeGallery = (["ho-xuan-huong", "chi-tiet-phong"] as const).flatMap((id) =>
+const homeGallery = (["deluxe", "deluxe-triple", "family-room"] as const).flatMap((id) =>
   galleryItems.filter((item) => item.id === id),
 );
 
@@ -71,7 +73,7 @@ export default async function LocalizedHomePage({
               availableLanguage: ["Vietnamese", "English"],
             },
           ],
-          image: [`${hotel.url}a10-anh-2026-10-08.jpg`, `${hotel.url}ho-xuan-huong.webp`],
+          image: [`${hotel.url}tuibagang-cover.png`, `${hotel.url}khach-san-01.png`],
           address: {
             "@type": "PostalAddress",
             streetAddress: "63A–63B đường Ba Tháng Hai",
@@ -107,7 +109,6 @@ export default async function LocalizedHomePage({
               <strong>{fact.title}</strong>
               {fact.isPhone ? (
                 <span>
-                  <a href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a> ·{" "}
                   <a href={hotel.phoneHref}>{hotel.phone}</a>
                 </span>
               ) : (
@@ -116,6 +117,23 @@ export default async function LocalizedHomePage({
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="site-width home-section hotel-lobby-section" data-scroll-reveal>
+        <div className="hotel-lobby-heading">
+          <p className="eyebrow">{lang === "en" ? "Hotel spaces" : "Không gian khách sạn"}</p>
+          <h2>{lang === "en" ? "Hotel exterior and lobby" : "Khách sạn và sảnh chờ"}</h2>
+        </div>
+        <div className="hotel-lobby-grid">
+          <figure>
+            <div className="hotel-lobby-frame"><Image src={`${basePath}/khach-san-01.png`} alt="Túi Ba Gang Central Hotel exterior" width={1200} height={900} unoptimized /></div>
+            <figcaption>{lang === "en" ? "Hotel photo · Exterior and entrance" : "Ảnh khách sạn · Ngoại cảnh và mặt tiền"}</figcaption>
+          </figure>
+          <figure>
+            <div className="hotel-lobby-frame"><Image src={`${basePath}/sanh-01.png`} alt="Túi Ba Gang Central Hotel lobby and reception" width={1200} height={900} unoptimized /></div>
+            <figcaption>{lang === "en" ? "Lobby photo · Reception and guest lounge" : "Ảnh sảnh · Khu lễ tân và không gian chờ"}</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="site-width home-section home-rooms" id="hang-phong" data-scroll-reveal>
@@ -156,15 +174,7 @@ export default async function LocalizedHomePage({
                   <Image src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" unoptimized />
                 </div>
                 <figcaption>
-                  {item.id === "ho-xuan-huong" ? (
-                    <>
-                      {dict.home.galleryLakeCaption} · <a href={item.sourceHref}>{item.sourceLabel}</a>
-                    </>
-                  ) : (
-                    <a href={item.sourceHref} aria-label={`${dict.home.galleryRoomCaption} — ${item.sourceLabel}`}>
-                      {dict.home.galleryRoomCaption}
-                    </a>
-                  )}
+                  {item.caption} · <a href={item.sourceHref}>{item.sourceLabel}</a>
                 </figcaption>
               </figure>
             </li>
@@ -202,10 +212,7 @@ export default async function LocalizedHomePage({
             <p>{dict.home.bookingLead}</p>
           </div>
           <div className="actions">
-            <a className="button" href={hotel.bookingPhoneHref}>
-              Booking: {hotel.bookingPhone}
-            </a>
-            <a className="text-link" href={hotel.phoneHref}>
+            <a className="button" href={hotel.phoneHref}>
               {dict.home.bookingCallLabel}
             </a>
           </div>

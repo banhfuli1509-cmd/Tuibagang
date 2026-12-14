@@ -47,7 +47,7 @@ export const bookingTransitions: Record<BookingStatus, BookingStatus[]> = {
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const BOOKING_CODE_RE = /^[a-f0-9]{32}$/i;
-const ALLOWED_ROOM_SLUGS = new Set(["phong-doi", "phong-gia-dinh"]);
+const ALLOWED_ROOM_SLUGS = new Set(["deluxe", "deluxe-triple", "family-room"]);
 
 export function displayBookingDate(date: string) {
   return date.split("-").reverse().join("/");

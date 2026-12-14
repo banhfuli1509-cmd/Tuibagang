@@ -73,10 +73,24 @@ a:focus-visible {
 
 .brand {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 1.35rem;
   line-height: 1.12;
+}
+
+.brand img {
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-copy {
+  display: block;
 }
 
 .brand-subtitle {
@@ -535,6 +549,47 @@ h2 {
   color: var(--soft-ink);
 }
 
+.room-card-details {
+  display: grid;
+  gap: 0.38rem;
+  margin-block-start: 0.85rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--rule);
+}
+
+.room-card-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.room-card-details dt {
+  color: var(--soft-ink);
+  font-size: 0.84rem;
+}
+
+.room-card-details dd {
+  text-align: end;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.room-card .room-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 0.85rem;
+  color: var(--soft-ink);
+}
+
+.room-card .room-price strong {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+}
+
 .room-card .room-meta {
   margin-block-start: 1rem;
   color: var(--ink);
@@ -725,6 +780,42 @@ h2 {
 .home-section {
   padding-block: clamp(2rem, 5vw, 4rem);
   border-block-start: 1px solid var(--rule);
+}
+
+.hotel-lobby-heading {
+  margin-block-end: 1.25rem;
+}
+
+.hotel-lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hotel-lobby-frame {
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: var(--panel);
+  aspect-ratio: 4 / 3;
+}
+
+.hotel-lobby-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-lobby-grid figcaption {
+  margin-block-start: 0.45rem;
+  color: var(--soft-ink);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 52rem) {
+  .hotel-lobby-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .home-section > p {

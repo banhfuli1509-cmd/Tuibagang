@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, type MouseEvent } from "react";
 import { hotel } from "@/lib/hotel";
+
+const basePath = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? "";
 
 export function BrandLink() {
   const router = useRouter();
@@ -25,8 +28,11 @@ export function BrandLink() {
 
   return (
     <Link className="brand" href="/" aria-label={`${hotel.name} — Trang chủ`} onClick={handleClick}>
-      <span>Túi Ba Gang</span>
-      <span className="brand-subtitle">Central Hotel</span>
+      <Image src={`${basePath}/tuibagang-avatar.png`} alt="" width={42} height={42} unoptimized />
+      <span className="brand-copy">
+        <span>Túi Ba Gang</span>
+        <span className="brand-subtitle">Central Hotel</span>
+      </span>
     </Link>
   );
 }

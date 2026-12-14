@@ -15,12 +15,17 @@ export function RoomCards({
   routePrefix?: string;
 }) {
   const dict = getDictionary(locale);
+  const detailLabels = locale === "en"
+    ? { area: "Area", capacity: "Guests", beds: "Beds", price: "Rate" }
+    : { area: "Diện tích", capacity: "Số khách", beds: "Giường", price: "Giá phòng" };
 
   return (
     <ul className="room-grid">
       {rooms.map((room) => {
         const primaryImage = room.images[0];
         const localized = dict.rooms.find((r) => r.slug === room.slug) ?? room;
+        const priceValue = Number(room.priceLabel.replace(/[^\d]/g, ""));
+        const localizedPrice = new Intl.NumberFormat(locale === "en" ? "en-US" : "vi-VN").format(priceValue);
         const roomHref = `${routePrefix}/phong/${room.slug}`;
         const contactHref = `${routePrefix}/lien-he?phong=${room.slug}#yeu-cau-dat-phong`;
 
@@ -39,7 +44,12 @@ export function RoomCards({
             <div className="room-card-copy">
               <Heading>{localized.name}</Heading>
               {!compact && <p>{localized.summary}</p>}
-              <p className="room-meta">{localized.capacityLabel}</p>
+              <dl className="room-card-details">
+                <div><dt>{detailLabels.area}</dt><dd>{room.areaLabel}</dd></div>
+                <div><dt>{detailLabels.capacity}</dt><dd>{localized.capacityLabel}</dd></div>
+                <div><dt>{detailLabels.beds}</dt><dd>{localized.beddingNote.split(" · ")[0]}</dd></div>
+              </dl>
+              <p className="room-price"><span>{detailLabels.price}</span><strong>{locale === "en" ? `VND ${localizedPrice}` : `${localizedPrice} VNĐ`}</strong></p>
               <div className="room-card-actions">
                 <Link
                   className="text-link"

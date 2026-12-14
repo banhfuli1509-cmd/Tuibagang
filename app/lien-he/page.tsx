@@ -20,9 +20,8 @@ export default function ContactPage() {
           <h2>{hotel.name}</h2>
           <address>{hotel.address}</address>
           <div className="actions">
-            <a className="button" href={hotel.bookingPhoneHref}>Booking: {hotel.bookingPhone}</a>
-            <a className="text-link" href={hotel.phoneHref}>Lễ tân: {hotel.phone}</a>
-            <a className="text-link" href={hotel.facebook}>Facebook chính thức <span aria-hidden="true">↗</span></a>
+            <a className="button" href={hotel.phoneHref}>Hotline đặt phòng: {hotel.phone}</a>
+            <a className="text-link" href={hotel.facebook}>Fanpage hỗ trợ 24/7 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div className="detail-panel" id="yeu-cau-dat-phong">
