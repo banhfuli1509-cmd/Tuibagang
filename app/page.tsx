@@ -44,6 +44,22 @@ export default function HomePage() {
           <li><strong>Đặt trực tiếp với lễ tân</strong><a href={hotel.phoneHref}>{hotel.phone}</a></li>
         </ul>
       </section>
+      <section className="site-width home-section hotel-lobby-section" data-scroll-reveal>
+        <div className="hotel-lobby-heading">
+          <p className="eyebrow">Không gian khách sạn</p>
+          <h2>Khách sạn và sảnh chờ</h2>
+        </div>
+        <div className="hotel-lobby-grid">
+          <figure>
+            <div className="hotel-lobby-frame"><Image src="/khach-san-01.png" alt="Tổng thể khách sạn Túi Ba Gang Central Hotel" width={1200} height={900} unoptimized /></div>
+            <figcaption>Ảnh khách sạn · Ngoại cảnh và mặt tiền</figcaption>
+          </figure>
+          <figure>
+            <div className="hotel-lobby-frame"><Image src="/sanh-01.png" alt="Sảnh và khu lễ tân Túi Ba Gang Central Hotel" width={1200} height={900} unoptimized /></div>
+            <figcaption>Ảnh sảnh · Khu lễ tân và không gian chờ</figcaption>
+          </figure>
+        </div>
+      </section>
       <section className="site-width home-section home-rooms" id="hang-phong" data-scroll-reveal>
         <h2>Hạng phòng</h2>
         <p>Chọn hạng phòng để xem chi tiết và hỏi lễ tân theo ngày lưu trú.</p>

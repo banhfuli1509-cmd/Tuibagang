@@ -6,7 +6,7 @@ create table public.tbgang_bookings (
   booking_code text not null unique default replace(gen_random_uuid()::text, '-', ''),
   full_name text not null check (char_length(btrim(full_name)) between 1 and 120),
   contact text not null check (char_length(btrim(contact)) between 1 and 160),
-  room_slug text not null check (room_slug in ('phong-doi', 'phong-gia-dinh')),
+  room_slug text not null check (room_slug in ('deluxe', 'deluxe-triple', 'family-room')),
   check_in date not null,
   check_out date not null check (check_out > check_in),
   guests integer not null check (guests between 1 and 6),

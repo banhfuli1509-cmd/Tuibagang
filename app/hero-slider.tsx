@@ -7,27 +7,37 @@ const basePath = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? "";
 
 const SLIDES = [
   {
-    id: "slide-a10",
-    src: `${basePath}/a10-anh-2026-10-08.jpg`,
-    alt: "Quầy lễ tân Túi Ba Gang Central Hotel tại Đà Lạt",
-    width: 640,
-    height: 427,
-    shortLabel: "Quầy lễ tân (hero tạm)",
-    caption: "Quầy lễ tân Túi Ba Gang Central Hotel (ảnh hero tạm)",
-    sourceLabel: "Nguồn Instagram",
-    sourceHref: "https://www.instagram.com/p/DeQyZ_3H-t9/",
+    id: "slide-cover",
+    src: `${basePath}/tuibagang-cover.png`,
+    alt: "Ảnh bìa Túi Ba Gang Central Hotel",
+    width: 1200,
+    height: 800,
+    shortLabel: "Ảnh bìa khách sạn",
+    caption: "Túi Ba Gang Central Hotel",
+    sourceLabel: "Ảnh Facebook chính thức",
+    sourceHref: "https://www.facebook.com/profile.php?id=100093616328959",
   },
   {
-    id: "slide-ho-xuan-huong",
-    src: `${basePath}/ho-xuan-huong.webp`,
-    mobileSrc: `${basePath}/ho-xuan-huong-768.webp`,
-    alt: "Cảnh Hồ Xuân Hương ở trung tâm Đà Lạt",
-    width: 1440,
-    height: 1080,
-    shortLabel: "Hồ Xuân Hương, Đà Lạt",
-    caption: "Hồ Xuân Hương, Đà Lạt",
-    sourceLabel: "Ảnh Diane Selwyn",
-    sourceHref: "https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_05.jpg",
+    id: "slide-hotel",
+    src: `${basePath}/khach-san-01.png`,
+    alt: "Khách sạn Túi Ba Gang Central Hotel",
+    width: 1200,
+    height: 800,
+    shortLabel: "Ngoại cảnh khách sạn",
+    caption: "Ngoại cảnh khách sạn",
+    sourceLabel: "Ảnh khách sạn",
+    sourceHref: "https://www.facebook.com/profile.php?id=100093616328959",
+  },
+  {
+    id: "slide-lobby",
+    src: `${basePath}/sanh-01.png`,
+    alt: "Sảnh lễ tân Túi Ba Gang Central Hotel",
+    width: 1200,
+    height: 800,
+    shortLabel: "Sảnh khách sạn",
+    caption: "Sảnh và khu lễ tân",
+    sourceLabel: "Ảnh khách sạn",
+    sourceHref: "https://www.facebook.com/profile.php?id=100093616328959",
   },
 ] as const;
 
@@ -109,31 +119,16 @@ export function HeroSlider() {
                     aria-label={`${slideIndex + 1} trên ${SLIDES.length}: ${slide.shortLabel}`}
                     aria-hidden={!isActive}
                   >
-                    {"mobileSrc" in slide ? (
-                      <picture>
-                        <source media="(max-width: 52rem)" srcSet={slide.mobileSrc} />
-                        <Image
-                          src={slide.src}
-                          alt={slide.alt}
-                          width={slide.width}
-                          height={slide.height}
-                          sizes="(max-width: 52rem) 100vw, 55vw"
-                          loading={slideIndex === 0 ? "eager" : "lazy"}
-                          unoptimized
-                        />
-                      </picture>
-                    ) : (
-                      <Image
-                        src={slide.src}
-                        alt={slide.alt}
-                        width={slide.width}
-                        height={slide.height}
-                        sizes="(max-width: 52rem) 100vw, 55vw"
-                        loading="eager"
-                        fetchPriority="high"
-                        unoptimized
-                      />
-                    )}
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      width={slide.width}
+                      height={slide.height}
+                      sizes="(max-width: 52rem) 100vw, 55vw"
+                      loading={slideIndex === 0 ? "eager" : "lazy"}
+                      fetchPriority={slideIndex === 0 ? "high" : undefined}
+                      unoptimized
+                    />
                   </div>
                 );
               })}

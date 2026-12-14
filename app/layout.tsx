@@ -28,19 +28,19 @@ export const metadata: Metadata = {
     template: "%s | Túi Ba Gang",
   },
   description:
-    "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi 02633 837 837 để hỏi phòng trống và đặt trực tiếp.",
+    "Túi Ba Gang Central Hotel ở trung tâm Đà Lạt, cách chợ 400 m, khoảng 6 phút đi bộ theo Google Maps. Gọi 0395561561 để hỏi phòng trống và đặt trực tiếp.",
   openGraph: {
     type: "website",
     locale: "vi_VN",
     siteName: hotel.name,
     title: "Túi Ba Gang Central Hotel | Khách sạn trung tâm Đà Lạt gần chợ",
     description:
-      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi 02633 837 837 để đặt trực tiếp.",
+      "Khách sạn trung tâm Đà Lạt, cách chợ 400 m (khoảng 6 phút đi bộ theo Google Maps). Gọi 0395561561 để đặt trực tiếp.",
     images: [
       {
-        url: `${hotel.url}a10-anh-2026-10-08.jpg`,
-        width: 640,
-        height: 427,
+        url: `${hotel.url}tuibagang-cover.png`,
+        width: 1200,
+        height: 800,
         alt: hotel.name,
       },
     ],
@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <div className="footer-links">
               <Link href="/tra-cuu">Tra cứu đặt phòng</Link>
               <a href={hotel.phoneHref}>{hotel.phone}</a>
-              <a href={hotel.facebook}>Facebook chính thức</a>
+              <a href={hotel.facebook}>Fanpage hỗ trợ 24/7</a>
               <a href={hotel.maps}>Google Maps</a>
             </div>
           </div>

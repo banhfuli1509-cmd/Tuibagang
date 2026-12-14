@@ -18,6 +18,7 @@ Mở `http://localhost:3000`. Danh sách phòng có hai mục dữ liệu mẫu.
 ## Đặt phòng và quản trị
 
 - Khách gửi yêu cầu tại `/lien-he/#yeu-cau-dat-phong` và dùng mã nhận được để xem trạng thái tại `/tra-cuu/`. Lễ tân xem và cập nhật trạng thái tại `/quan-tri/` hoặc mở trang bằng ba lần bấm nhanh vào thương hiệu.
+- Hotline đặt phòng: **0395561561**. Fanpage hỗ trợ 24/7: https://www.facebook.com/profile.php?id=100093616328959
 - Áp dụng migration `supabase/migrations/20261208000000_create_tuibagang_booking.sql` lên project Supabase của Túi Ba Gang. Giữ schema `tbgang_booking_private` ngoài danh sách schema được Data API công bố.
 - Trong GitHub Actions Variables hoặc `.env.local` cho preview, cấu hình `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (dạng `sb_publishable_…`). Không đặt secret key, service role hay mật khẩu vào Git.
 - Chủ dự án tạo tài khoản bằng email và mật khẩu trong Supabase Authentication. Dùng UUID của người dùng đó thay cho `<UUID>` để cấp quyền trong SQL Editor, sau đó đăng nhập lại để nhận quyền mới.

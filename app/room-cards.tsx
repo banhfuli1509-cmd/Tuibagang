@@ -21,7 +21,12 @@ export function RoomCards({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }
             </Link>
             <Heading>{room.name}</Heading>
             <p>{room.summary}</p>
-            <p className="room-meta">{room.capacityLabel}</p>
+            <dl className="room-card-details">
+              <div><dt>Diện tích</dt><dd>{room.areaLabel}</dd></div>
+              <div><dt>Số khách</dt><dd>{room.capacityLabel}</dd></div>
+              <div><dt>Giường</dt><dd>{room.bedLabel}</dd></div>
+            </dl>
+            <p className="room-price"><span>Giá phòng</span><strong>{room.priceLabel}</strong></p>
             <div className="room-card-actions">
               <Link className="text-link" href={`/phong/${room.slug}`} aria-label={`Xem chi tiết ${room.name.toLowerCase()}`}>Xem chi tiết</Link>
               <Link className="text-link" href={`/lien-he?phong=${room.slug}#yeu-cau-dat-phong`}>Hỏi phòng trống</Link>

@@ -30,7 +30,7 @@ test("validateBookingInput enforces boundary rules", () => {
     {
       fullName: "   ",
       contact: "0909123456",
-      roomSlug: "phong-doi",
+      roomSlug: "deluxe",
       checkIn: "2026-12-09",
       checkOut: "2026-12-10",
       guests: 2,
@@ -44,7 +44,7 @@ test("validateBookingInput enforces boundary rules", () => {
     {
       fullName: "Nguyễn An",
       contact: "0909123456",
-      roomSlug: "phong-doi",
+      roomSlug: "deluxe",
       checkIn: "2026-12-08",
       checkOut: "2026-12-10",
       guests: 2,
@@ -58,7 +58,7 @@ test("validateBookingInput enforces boundary rules", () => {
     {
       fullName: "Nguyễn An",
       contact: "0909123456",
-      roomSlug: "phong-gia-dinh",
+      roomSlug: "deluxe-triple",
       checkIn: "2026-12-09",
       checkOut: "2026-12-09",
       guests: 2,
@@ -72,7 +72,7 @@ test("validateBookingInput enforces boundary rules", () => {
     {
       fullName: "  Nguyễn An  ",
       contact: " 0909123456 ",
-      roomSlug: "phong-gia-dinh",
+      roomSlug: "family-room",
       checkIn: "2026-12-09",
       checkOut: "2026-12-11",
       guests: 4,
@@ -90,7 +90,7 @@ test("validateBookingInput enforces boundary rules", () => {
 test("isBookingReceipt validates external API payload shape", () => {
   const validReceipt = {
     booking_code: "0123456789abcdef0123456789abcdef",
-    room_slug: "phong-doi",
+    room_slug: "deluxe",
     check_in: "2026-12-09",
     check_out: "2026-12-10",
     guests: 2,

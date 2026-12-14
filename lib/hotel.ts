@@ -4,9 +4,9 @@ const marketQuery = encodeURIComponent("Chợ Đà Lạt, Đà Lạt");
 export const hotel = {
   name: "Túi Ba Gang Central Hotel",
   address: "63A–63B đường Ba Tháng Hai, Phường Xuân Hương, Đà Lạt",
-  phone: "02633 837 837",
-  phoneHref: "tel:02633837837",
-  facebook: "https://www.facebook.com/tuibagang.central/",
+  phone: "0395561561",
+  phoneHref: "tel:0395561561",
+  facebook: "https://www.facebook.com/profile.php?id=100093616328959",
   url: "https://banhfuli1509-cmd.github.io/Tuibagang/",
   maps: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
   walkingRouteMarket: `https://www.google.com/maps/dir/?api=1&origin=${mapQuery}&destination=${marketQuery}&travelmode=walking`,

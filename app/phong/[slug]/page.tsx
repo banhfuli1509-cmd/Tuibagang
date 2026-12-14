@@ -56,6 +56,18 @@ export default async function RoomPage({ params }: RoomPageProps) {
         <h2>Thông tin hạng phòng &amp; hỏi giá theo ngày</h2>
         <dl>
           <div>
+            <dt>Hướng phòng</dt>
+            <dd>{room.viewLabel}</dd>
+          </div>
+          <div>
+            <dt>Diện tích</dt>
+            <dd>{room.areaLabel}</dd>
+          </div>
+          <div>
+            <dt>Giường</dt>
+            <dd>{room.bedLabel}</dd>
+          </div>
+          <div>
             <dt>Sức chứa</dt>
             <dd>{room.capacityLabel}</dd>
           </div>
@@ -65,7 +77,7 @@ export default async function RoomPage({ params }: RoomPageProps) {
           </div>
           <div>
             <dt>Giá &amp; tình trạng phòng</dt>
-            <dd>{room.bookingNote}</dd>
+            <dd>{room.priceLabel} · {room.bookingNote}</dd>
           </div>
         </dl>
         <div className="actions">
